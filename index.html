@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#100e0c" />
+    <title>Yuja Wang in Hanoi · Piano Recital · OrcheStars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,700&display=swap"
+    />
+    <link rel="stylesheet" href="concert.css" />
+    <link rel="stylesheet" href="films.css" />
+  </head>
+  <body class="concert">
+    <a class="skip" href="#artist">Đến nội dung chính</a>
+    <header>
+      <a href="#top" class="brand"
+        ><img src="assets/logo.svg" alt="OrcheStars" width="150" height="20"
+      /></a>
+      <nav id="links">
+        <a href="#artist">Nghệ sĩ</a><a href="#films">Biểu diễn</a>
+        <a href="#live">Lịch diễn</a><a href="#tickets">Hạng vé</a>
+        <a href="#archive">Thư viện</a><a href="#info">Địa điểm</a>
+      </nav>
+      <a class="btn small" href="#tickets">Đặt vé</a>
+      <button id="menu" aria-controls="links" aria-expanded="false" data-open="Đóng" data-closed="Menu">Menu</button>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <img
+          class="bg"
+          src="assets/gold.jpg"
+          alt="Yuja Wang một mình bên cây đàn trên sân khấu"
+          width="1600"
+          height="1068"
+          fetchpriority="high"
+        />
+        <div class="hero-copy">
+          <div class="recital">
+            <p>Yuja Wang <strong>Piano Recital</strong> <span>Hà Nội 2027</span></p>
+            <small>Đêm diễn mới</small>
+            <p class="city">“Hà Nội”</p>
+            <time datetime="2027-01-19T20:00:00+07:00">19–20.01.2027</time>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#films">Nghe ngay <i aria-hidden="true">▶</i></a>
+            <a class="btn ghost" href="#tickets">Chọn vé <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+        <h1 translate="no"><span>Yuja</span> <span>Wang</span></h1>
+      </section>
+
+      <section id="artist" class="artist">
+        <h2 class="sr">Nghệ sĩ Yuja Wang</h2>
+        <div class="facts">
+          <p><b>Bắc Kinh</b>Sinh ra và học piano từ năm sáu tuổi</p>
+          <p><b>2007</b>Thay Martha Argerich cùng Boston Symphony</p>
+          <p><b>2009</b>Ký độc quyền với Deutsche Grammophon</p>
+        </div>
+        <div class="bio">
+          <p>
+            <img
+              src="assets/stage.jpg"
+              alt="Yuja Wang tập trung bên phím đàn"
+              width="1600"
+              height="1067"
+              loading="lazy"
+            /><strong>Yuja Wang</strong> rời Bắc Kinh sang Canada, rồi vào lớp
+            của Gary Graffman tại Học viện Âm nhạc Curtis. Năm 2007, cô nhận lời
+            thay Martha Argerich biểu diễn cùng Dàn nhạc Giao hưởng Boston, và
+            từ đó trở thành một trong những nghệ sĩ piano được chờ đợi nhất thế
+            giới.
+          </p>
+          <p class="soft">
+            Tháng 1 năm 2023, tại Carnegie Hall, cô chơi cả bốn concerto của
+            Rachmaninoff cùng bản Rhapsody trên chủ đề Paganini trong một buổi
+            hòa nhạc.
+          </p>
+          <small>Ảnh © Pedro Pina / Gulbenkian Música</small>
+        </div>
+      </section>
+
+      <section id="films" class="films">
+        <div class="films-head">
+          <h2>Xem Yuja biểu diễn</h2>
+          <p>
+            Sáu đoạn phim từ Verbier Festival và Deutsche Grammophon. Vuốt hoặc
+            bấm mũi tên để chuyển, chạm vào khung giữa để phát.
+          </p>
+        </div>
+        <ul class="reel" tabindex="0" aria-label="Video biểu diễn"></ul>
+        <div class="films-foot">
+          <div aria-live="polite">
+            <h3 class="film-title"></h3>
+            <p class="film-meta"></p>
+          </div>
+          <div class="film-nav">
+            <button class="film-prev" aria-label="Video trước">←</button>
+            <span class="film-count"></span>
+            <button class="film-next" aria-label="Video tiếp theo">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="live" id="live">
+        <div class="live-head">
+          <div>
+            <p class="label">[ Lịch diễn ]</p>
+            <h2>Gặp Yuja tại Hà Nội.</h2>
+          </div>
+                  <div class="count">
+          <p id="until">Đếm ngược đến đêm mở màn</p>
+          <div id="clock" role="timer"></div>
+          <a class="link" id="save" href="19.ics" download>Lưu lịch diễn ↓</a>
+        </div>
+        </div>
+        <ul class="shows">
+          <li><p class="d"><b>19 Th1</b>2027 · Thứ Ba</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn" href="#tickets" data-night="0">Chọn vé <i>→</i></a></li>
+          <li><p class="d"><b>20 Th1</b>2027 · Thứ Tư</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn" href="#tickets" data-night="1">Chọn vé <i>→</i></a></li>
+        </ul>
+      </section>
+
+      <section id="tickets" class="tickets">
+        <div class="tickets-head">
+          <h2>Chọn đêm, chọn ghế</h2>
+          <p>
+            Sáu hạng vé trên hai tầng, giá dự kiến từ 3 đến 22 triệu đồng mỗi
+            khách. Chạm vào một hạng để xem khu vực trên sơ đồ.
+          </p>
+        </div>
+        <div class="booking">
+          <div class="pick">
+            <div class="dates">
+              <button aria-pressed="true">Thứ Ba<b>19.01</b></button
+              ><button aria-pressed="false">Thứ Tư<b>20.01</b></button>
+            </div>
+            <p id="chosen" aria-live="polite"></p>
+            <div id="prices"></div>
+            <p class="note">
+              Giá dự kiến cho một khách. Sơ đồ không phản ánh số ghế còn trống;
+              chọn ở đây không giữ chỗ hay thanh toán.
+            </p>
+            <a class="link" href="19.ics" id="calendar" download>Lưu lịch ngày 19.01 ↓</a>
+          </div>
+          <div class="plan">
+            <div class="toolbar">
+              <button id="all">Tất cả các hạng</button
+              ><button class="map">Phóng to ⤢</button>
+            </div>
+            <div id="chart"></div>
+            <div class="result" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="archive" class="archive">
+        <div class="archive-head">
+          <h2>Qua những sân khấu</h2>
+          <div id="cities"></div>
+        </div>
+        <div class="story">
+          <figure>
+            <button id="large" aria-label="Xem ảnh lớn">
+              <img src="assets/13.jpg" id="memory" width="1024" height="683" alt="" />
+            </button>
+            <figcaption id="credit"></figcaption>
+          </figure>
+          <div class="caption" aria-live="polite">
+            <p id="when"></p>
+            <h3 id="where"></h3>
+            <p id="story"></p>
+            <div id="thumbs"></div>
+            <div class="controls">
+              <button aria-label="Ảnh trước" class="prev">←</button
+              ><span id="index"></span
+              ><button aria-label="Ảnh tiếp theo" class="next">→</button>
+              <a class="link" id="source" target="_blank" rel="noopener">Tư liệu chương trình ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="info" class="venue">
+        <img src="assets/hall.webp" width="1400" height="934" loading="lazy" alt="Mặt tiền Nhà hát Hồ Gươm về đêm" />
+        <div>
+          <p class="label">[ Địa điểm ]</p>
+          <h2>Nhà hát Hồ Gươm.</h2>
+          <p>40 Hàng Bài, Cửa Nam, Hà Nội.</p>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nhà+hát+Hồ+Gươm+40+Hàng+Bài+Hà+Nội">Chỉ đường <i>↗</i></a>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Trước khi đến</h2>
+        <div class="qs">
+          <details open>
+            <summary>Hai đêm có cùng chương trình không?</summary>
+            <p>
+              Hiện chưa có danh mục tác phẩm cho từng đêm. Các bản thu và hình
+              ảnh trên trang giới thiệu những chương trình Yuja Wang từng biểu
+              diễn.
+            </p>
+          </details>
+          <details>
+            <summary>Vé tầng một và tầng hai khác nhau thế nào?</summary>
+            <p>
+              Tầng một gồm VVIP, Gold và Silver. Tầng hai gồm Upper, Standard và
+              Economy. Cả hai đêm có cùng mức giá dự kiến từ 3 đến 22 triệu đồng
+              mỗi vé.
+            </p>
+          </details>
+          <details>
+            <summary>Khi nào có thể đặt vé?</summary>
+            <p>
+              Đây là bản xem trước. Thời điểm mở bán và cách nhận vé sẽ được cập
+              nhật sau. Chọn hạng vé hoặc lưu lịch tại đây không giữ chỗ và
+              không phát sinh thanh toán.
+            </p>
+          </details>
+          <details>
+            <summary>Nhà hát mở cửa lúc mấy giờ?</summary>
+            <p>
+              Cả hai đêm dự kiến bắt đầu lúc 20:00. Giờ mở cửa và hướng dẫn vào
+              khán phòng sẽ được công bố riêng.
+            </p>
+          </details>
+          <details>
+            <summary>Có quy định về độ tuổi và đổi trả vé không?</summary>
+            <p>
+              Ban tổ chức chưa công bố độ tuổi tham dự hoặc điều kiện đổi, hoàn
+              vé cho hai đêm diễn này.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="close">
+        <p>Hẹn gặp bạn tại Nhà hát Hồ Gươm, 20:00 ngày 19 và 20 tháng 1.</p>
+        <a class="btn dark" href="#tickets">Chọn đêm diễn ↗</a>
+      </div>
+      <p class="giant" translate="no" aria-hidden="true"><span>Yuja</span> <span>Wang</span></p>
+      <div class="base">
+        <span>IKF × <img src="assets/logo.svg" alt="OrcheStars" width="120" height="16" /></span>
+        <a href="#top">Đầu trang ↑</a>
+      </div>
+    </footer>
+
+    <a id="sticky" href="#tickets">Vé từ 3.000.000 ₫ <span>Chọn đêm diễn ↗</span></a>
+
+    <dialog id="zoom" aria-label="Sơ đồ ghế">
+      <form method="dialog"><button>Đóng ×</button></form>
+      <form id="find">
+        <select aria-label="Tầng"><option value="1">Tầng 1</option><option value="2">Tầng 2</option></select
+        ><input aria-label="Mã ghế" placeholder="Ví dụ A1" maxlength="5" required /><button>Tìm ghế</button>
+      </form>
+      <div id="scrollPlan"></div>
+      <div class="result" aria-live="polite"></div>
+    </dialog>
+    <dialog id="gallery" aria-label="Ảnh tư liệu">
+      <form method="dialog"><button>Đóng ×</button></form>
+      <img alt="" src="assets/13.jpg" id="light" />
+      <div class="controls">
+        <button class="prev" aria-label="Ảnh trước">←</button><span id="photoTitle"></span
+        ><button class="next" aria-label="Ảnh tiếp theo">→</button>
+      </div>
+    </dialog>
+    <script src="main.js"></script>
+    <script src="films.js"></script>
+    <script src="reveal.js"></script>
+  </body>
+</html>

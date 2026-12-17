@@ -1,0 +1,285 @@
+const $ = (s) => document.querySelector(s),
+  $$ = (s) => [...document.querySelectorAll(s)];
+function menu(open) {
+  $("nav").classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", open);
+  const m = $("#menu").dataset;
+  $("#menu").textContent = open ? m.open || "×" : m.closed || "☰";
+}
+$("#menu").onclick = () => menu(!$(".open"));
+$("header").addEventListener("click", (e) => {
+  if (e.target.closest("a")) menu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") menu(false);
+  if ($("#gallery").open && ["ArrowRight", "ArrowLeft"].includes(e.key))
+    slide(e.key === "ArrowRight" ? 1 : -1);
+});
+const watching = new Set();
+const watch = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries)
+    isIntersecting ? watching.add(target) : watching.delete(target);
+  $("#sticky").classList.toggle("visible", !watching.size);
+});
+$$(".hero,#tickets,footer").forEach((el) => watch.observe(el));
+function clock() {
+  const day = [19, 20].find(
+    (d) => Date.now() < Date.parse("2027-01-" + d + "T20:00:00+07:00"),
+  );
+  if (!day) {
+    $(".count").hidden = true;
+    return;
+  }
+  $("#until").textContent = "Đến 20:00 ngày " + day + ".01.2027";
+  $("#save").href = day + ".ics";
+  const left = Math.max(
+    0,
+    Math.ceil(
+      (Date.parse("2027-01-" + day + "T20:00:00+07:00") - Date.now()) / 1000,
+    ),
+  );
+  $("#clock").innerHTML = ["Ngày", "Giờ", "Phút", "Giây"]
+    .map(
+      (unit, i) =>
+        `<div>${String(Math.floor(left / [86400, 3600, 60, 1][i]) % [1e6, 24, 60, 60][i]).padStart(2, "0")}<small>${unit}</small></div>`,
+    )
+    .join("");
+}
+clock();
+setInterval(clock, 1000);
+const tiers = [
+  ["VVIP", 22, "8F2948", 1],
+  ["Gold", 18, "D3AC56", 2],
+  ["Silver", 14, "9DADD1", 3],
+  ["Upper", 10, "78B7AE", 5],
+  ["Standard", 6, "E4AC97", 6],
+  ["Economy", 3, "CAD5DE", 7],
+];
+const price = (n) =>
+  new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(
+    n * 1e6,
+  );
+$("#prices").innerHTML = tiers
+  .map(
+    ([name, n, color], i) =>
+      `<button aria-pressed="false"><i style="background:#${color}"></i>${name}<small>Tầng ${i < 3 ? 1 : 2}</small><b>${price(n)}</b></button>`,
+  )
+  .join("");
+let selected = -1,
+  date = 19;
+function highlight(idx, seat = "") {
+  selected = idx;
+  $$("#prices button").forEach((b, i) =>
+    b.setAttribute("aria-pressed", idx === i),
+  );
+  $$(".plan svg,#scrollPlan svg").forEach((svg) => {
+    svg.querySelectorAll("[data-zone]").forEach((g) => {
+      const active = idx < 0 || g.dataset.zone === "zone" + tiers[idx][3];
+      g.classList.toggle("muted", !active);
+      g.classList.toggle("picked", active && g.dataset.id === seat);
+    });
+  });
+  $$(".result").forEach(
+    (el) =>
+      (el.textContent =
+        idx < 0
+          ? "Chọn một vị trí để tra hạng vé"
+          : date +
+            ".01 · Tầng " +
+            (idx < 3 ? 1 : 2) +
+            (seat ? " · " + seat : "") +
+            " · " +
+            tiers[idx][0] +
+            " · " +
+            price(tiers[idx][1])),
+  );
+}
+$$(".dates button").forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      date = 19 + i;
+      $$(".dates button").forEach((d) =>
+        d.setAttribute("aria-pressed", d === b),
+      );
+      $("#chosen").textContent =
+        "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
+      $("#calendar").href = date + ".ics";
+      $("#calendar").textContent = "Lưu lịch ngày " + date + ".01 ↓";
+      highlight(selected);
+    }),
+);
+$(".dates button").click();
+$$("#prices button").forEach(
+  (b, i) => (b.onclick = () => highlight(i === selected ? -1 : i)),
+);
+$("#all").onclick = () => highlight(-1);
+fetch("assets/plan.svg")
+  .then((r) => {
+    if (!r.ok) throw Error();
+    return r.text();
+  })
+  .then((markup) => {
+    for (const host of [$("#chart"), $("#scrollPlan")]) {
+      host.innerHTML = markup;
+      host.onclick = (e) => {
+        const g = e.target.closest("[data-zone]");
+        if (g)
+          highlight(
+            tiers.findIndex((t) => "zone" + t[3] === g.dataset.zone),
+            g.dataset.id,
+          );
+      };
+    }
+    highlight(selected);
+  })
+  .catch(() => {
+    $("#chart").innerHTML = '<a href="assets/map.svg">Mở sơ đồ gốc ↗</a>';
+    $(".map").hidden = true;
+  });
+$(".map").onclick = () => {
+  $("#zoom").showModal();
+  $("#find select").value = selected >= 3 ? "2" : "1";
+  $("#find input").value = "";
+  const scroll = $("#scrollPlan");
+  scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2;
+  scroll.scrollTop = selected >= 3 ? scroll.scrollHeight : 0;
+};
+const concerts = [
+  [
+    "Vienna",
+    "26.04.2022",
+    "Wiener Konzerthaus",
+    "Từ Málaga của Albéniz, Yuja Wang chuyển thẳng sang Sonata số 3 của Scriabin. Những khúc dạo đầu mang âm hưởng jazz của Kapustin lại dẫn người nghe trở về Tây Ban Nha. Deutsche Grammophon phát hành bản thu đêm này vào năm 2024.",
+    "BFMI · Deutsche Grammophon",
+    "https://www.deutschegrammophon.com/en/artists/yujawang/news/yuja-wang-veroeffentlicht-the-vienna-recital-272516",
+    ["05", "03", "07"],
+  ],
+  [
+    "Salzburg",
+    "05.08.2022",
+    "Salzburger Festspiele",
+    "Chỉ hai ngày trước buổi diễn, liên hoan thông báo Yuja Wang sẽ thay Evgeny Kissin. Lời mời bất ngờ ấy đã mang đến đêm độc tấu đầu tiên của cô tại Liên hoan Salzburg.",
+    "Marco Borrelli",
+    "https://www.salzburgerfestspiele.at/en/p/recital-wang-2022",
+    ["13", "09", "18", "20"],
+  ],
+  [
+    "Lucerne",
+    "11.09.2021",
+    "Lucerne Festival",
+    "Trong vai trò Artiste Étoile của liên hoan, Yuja Wang khép lại chuỗi biểu diễn của mình bằng Concerto cho piano số 1 của Liszt, cùng Dàn nhạc Lễ hội Budapest dưới sự chỉ huy của Iván Fischer.",
+    "Manuela Jans · Lucerne Festival",
+    "https://yujawang.com/2021-lucerne-festival-performances/",
+    ["27", "26", "29"],
+  ],
+  [
+    "New York",
+    "28.02.2020",
+    "Carnegie Hall",
+    "Trong tờ chương trình, Yuja Wang nhắn với khán giả rằng cô có thể đổi thứ tự tác phẩm theo cảm xúc trên sân khấu. Kho lưu trữ của Carnegie Hall còn ghi lại cả bản Intermezzo của Brahms được in trong chương trình nhưng cô đã không chơi tối ấy.",
+    "Chris Lee",
+    "https://data.carnegiehall.org/events/62211/about",
+    ["59", "61", "65"],
+  ],
+  [
+    "Dubrovnik",
+    "06.08.2019",
+    "Dubrovnik Summer Festival",
+    "Giữa những vòm đá ở Dubrovnik, Yuja Wang ngồi bên đàn cùng nghệ sĩ clarinet Andreas Ottensamer. Mở đầu là Grand Duo concertant, Op. 48 của Weber. Sau đó là những trang nhạc của Brahms, Schubert và Mendelssohn.",
+    "Dubrovnik Summer Festival",
+    "https://www.dubrovnik-festival.hr/en/event/yuja-wang-piano-andreas-ottensamer-clarinet/290",
+    ["71", "68", "73"],
+  ],
+];
+concerts.sort((a, b) =>
+  b[1]
+    .split(".")
+    .reverse()
+    .join("")
+    .localeCompare(a[1].split(".").reverse().join("")),
+);
+let city = 0,
+  pic = 0;
+$("#cities").innerHTML = concerts
+  .map((c) => "<button>" + c[0] + "</button>")
+  .join("");
+function show() {
+  const [name, when, where, story, credit, source, pictures] = concerts[city];
+  $$("#cities button").forEach((el, i) =>
+    el.setAttribute("aria-pressed", i === city),
+  );
+  $("#when").textContent = when + " · " + name;
+  $("#where").textContent = where;
+  $("#story").textContent = story;
+  const strip = $("#thumbs");
+  if (strip.dataset.city !== name) {
+    strip.dataset.city = name;
+    strip.innerHTML = pictures
+      .map(
+        (id, i) =>
+          `<button aria-label="Ảnh ${i + 1} tại ${name}"><img width="130" height="82" src="assets/${id}.jpg" alt=""></button>`,
+      )
+      .join("");
+    $$("#thumbs button").forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          pic = i;
+          show();
+        }),
+    );
+  }
+  $$("#thumbs button").forEach((b, i) =>
+    b.setAttribute("aria-pressed", i === pic),
+  );
+  $("#credit").textContent = "© " + credit;
+  $("#index").textContent = pic + 1 + " / " + pictures.length;
+  $("#source").href = source;
+  for (const img of [$("#memory"), $("#light")]) {
+    img.src = "assets/" + pictures[pic] + ".jpg";
+    img.alt = "Yuja Wang · " + where + " · " + when + " · " + (pic + 1);
+  }
+  $("#photoTitle").textContent =
+    name + " · " + (pic + 1) + " / " + pictures.length;
+}
+function slide(step) {
+  const total = concerts[city][6].length;
+  pic = (pic + step + total) % total;
+  show();
+}
+$$("#cities button").forEach(
+  (el, i) =>
+    (el.onclick = () => {
+      city = i;
+      pic = 0;
+      show();
+    }),
+);
+$$(".prev,.next").forEach(
+  (b) => (b.onclick = () => slide(b.matches(".prev") ? -1 : 1)),
+);
+$("#large").onclick = () => $("#gallery").showModal();
+show();
+
+$("#find").onsubmit = (e) => {
+  e.preventDefault();
+  const floor = $("#find select").value;
+  const code = $("#find input").value.trim().toUpperCase();
+  const seat = $$("#scrollPlan [data-zone]").find(
+    (g) =>
+      g.dataset.id === code &&
+      (Number(g.dataset.zone.slice(-1)) < 4 ? "1" : "2") === floor,
+  );
+  if (!seat) {
+    $("#zoom .result").textContent =
+      "Không tìm thấy ghế này. Kiểm tra lại tầng và mã ghế.";
+    return;
+  }
+  highlight(
+    tiers.findIndex((t) => "zone" + t[3] === seat.dataset.zone),
+    code,
+  );
+  seat.scrollIntoView({ block: "center", inline: "center" });
+};
+$$("[data-night]").forEach(link => link.addEventListener("click", () => {
+  $$(".dates button")[Number(link.dataset.night)].click();
+}));
