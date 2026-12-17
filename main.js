@@ -1,5 +1,13 @@
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
+const bioToggle = $("#bio-toggle");
+bioToggle.hidden = false;
+bioToggle.addEventListener("click", () => {
+  const expanded = bioToggle.getAttribute("aria-expanded") === "true";
+  bioToggle.setAttribute("aria-expanded", String(!expanded));
+  bioToggle.textContent = expanded ? "Xem thêm" : "Thu gọn";
+});
+
 function menu(open) {
   $("nav").classList.toggle("open", open);
   $("#menu").setAttribute("aria-expanded", open);
@@ -260,6 +268,9 @@ function slide(step) {
 $$("#cities button").forEach(
   (el, i) =>
     (el.onclick = () => {
+      if (el.parentElement.scrollWidth > el.parentElement.clientWidth) {
+        el.scrollIntoView({ block: "nearest", inline: "center" });
+      }
       city = i;
       pic = 0;
       show();

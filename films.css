@@ -17,12 +17,13 @@
   color: var(--muted);
 }
 .reel {
-  --w: min(64vw, 1040px);
+  position: relative;
+  --w: min(calc(64 * var(--page-unit)), 1040px);
   display: flex;
-  gap: clamp(16px, 2.4vw, 40px);
+  gap: clamp(16px, calc(2.4 * var(--page-unit)), 40px);
   list-style: none;
   margin: 0;
-  padding: 0 calc((100vw - var(--w)) / 2);
+  padding: 0 calc((100% - var(--w)) / 2);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -69,7 +70,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(64px, 7vw, 104px);
+  width: clamp(64px, calc(7 * var(--page-unit)), 104px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--accent);
@@ -87,7 +88,7 @@
   border-style: solid;
   border-width: 0.6em 0 0.6em 1em;
   border-color: transparent transparent transparent var(--accent-ink);
-  font-size: clamp(14px, 1.4vw, 22px);
+  font-size: clamp(14px, calc(1.4 * var(--page-unit)), 22px);
   transform: translate(-50%, -50%);
 }
 .reel li.on .play {
@@ -109,12 +110,12 @@
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 24px;
-  width: var(--w, min(64vw, 1040px));
+  width: var(--w, min(calc(64 * var(--page-unit)), 1040px));
   margin: 32px auto 0;
 }
 .film-title {
   font-family: var(--display);
-  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem);
+  font-size: clamp(1.75rem, 1.1rem + calc(2.2 * var(--page-unit)), 3.25rem);
   line-height: 1;
   letter-spacing: -0.02em;
   margin: 0;
@@ -162,4 +163,11 @@
   .play {
     transition: none;
   }
+}
+@media (max-width:600px) {
+  .films-head {justify-content:center;text-align:center;margin-bottom:24px}
+  .films-head p {display:none}
+  .films-foot {text-align:center;gap:16px}
+  .film-nav {justify-content:center}
+  .film-title,.film-meta {text-wrap:balance}
 }
