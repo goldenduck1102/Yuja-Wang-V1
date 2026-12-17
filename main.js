@@ -85,6 +85,7 @@ function paintTier(idx, seat = "", preview = false) {
 }
 
 function highlight(idx, seat = "") {
+  clearInterval(previewTimer);
   selected = idx;
   paintTier(idx, seat);
   $$(".result").forEach(
@@ -106,9 +107,10 @@ function selectNight(day) {
   date = day;
   $("#chosen").textContent = "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
   highlight(selected);
+  updateTierPreview();
 }
-selectNight(date);
 $("#book").onclick = () => {
+  clearInterval(previewTimer);
   $("#sale-date").textContent = $("#chosen").textContent;
   $("#sale").showModal();
 };
@@ -116,80 +118,46 @@ $$("[data-night]").forEach(link => {
   link.addEventListener("click", () => selectNight(19 + Number(link.dataset.night)));
 });
 $$("#prices button").forEach(
-  (b, i) => (b.onclick = () => highlight(i === selected ? -1 : i)),
+  (b, i) => (b.onclick = () => {
+    highlight(i === selected ? -1 : i);
+    if (selected === -1) updateTierPreview();
+  }),
 );
-function startTierPreview() {
-  const tickets = $("#tickets");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  if (motion.matches || selected !== -1) return;
+const chart = $("#chart");
+chart.addEventListener("click", (event) => {
+  const seat = event.target.closest("[data-zone]");
+  if (!seat) return;
+  const index = tiers.findIndex(t => "zone" + t[3] === seat.dataset.zone);
+  if (index >= 0) highlight(index, seat.dataset.id);
+});
 
-  let visible = false;
-  let timer;
-  let index = 0;
-  function update() {
-    clearInterval(timer);
-    if (!visible || document.hidden) {
-      paintTier(selected);
-      return;
-    }
-    paintTier(index, "", true);
-    timer = setInterval(() => {
-      index = (index + 1) % tiers.length;
-      paintTier(index, "", true);
-    }, 3000);
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let previewTimer;
+let previewIndex = 0;
+let ticketsVisible = false;
+function updateTierPreview() {
+  clearInterval(previewTimer);
+  if (selected !== -1 || $("#sale").open) return;
+  if (!ticketsVisible || document.hidden || motion.matches) {
+    paintTier(-1);
+    return;
   }
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= 0.25;
-    update();
-  }, { threshold: 0.25 });
-  const controller = new AbortController();
-  const options = { signal: controller.signal, capture: true };
-  function stop() {
-    controller.abort();
-    observer.disconnect();
-    clearInterval(timer);
-    paintTier(selected);
-  }
-  tickets.addEventListener("click", stop, options);
-  tickets.addEventListener("focusin", stop, options);
-  motion.addEventListener("change", stop, options);
-  document.addEventListener("visibilitychange", update, options);
-  observer.observe(tickets);
+  paintTier(previewIndex, "", true);
+  previewTimer = setInterval(() => {
+    previewIndex = (previewIndex + 1) % tiers.length;
+    paintTier(previewIndex, "", true);
+  }, 3000);
 }
+const ticketObserver = new IntersectionObserver(([entry]) => {
+  ticketsVisible = entry.isIntersecting;
+  updateTierPreview();
+});
+selectNight(date);
+ticketObserver.observe($("#tickets"));
+motion.addEventListener?.("change", updateTierPreview);
+document.addEventListener("visibilitychange", updateTierPreview);
+$("#sale").addEventListener("close", updateTierPreview);
 
-fetch("assets/plan.svg")
-  .then((r) => {
-    if (!r.ok) throw Error();
-    return r.text();
-  })
-  .then((markup) => {
-    const host = $("#chart");
-    host.innerHTML = markup;
-    const svg = host.querySelector("svg");
-    svg.querySelectorAll(':scope > rect[y="-85"], :scope > text[y="-18.66"]').forEach(el => el.remove());
-    svg.insertAdjacentHTML("afterbegin", `<defs>
-      <linearGradient id="stageGold"><stop stop-color="#a87938"/><stop offset=".5" stop-color="#f3d691"/><stop offset="1" stop-color="#a87938"/></linearGradient>
-      </defs><path fill="url(#stageGold)" d="M350 -80H942V-14Q646 53 350 -14Z"/>
-      <path fill="none" stroke="#d6af63" stroke-width="2" d="M350 -1Q646 69 942 -1"/>
-      <text x="646" y="-22" text-anchor="middle" font-size="32" font-weight="600" fill="#17130a">SÂN KHẤU</text>`);
-    host.querySelectorAll("[data-zone]").forEach(g => {
-      const tier = tiers.find(t => "zone" + t[3] === g.dataset.zone);
-      if (tier) g.querySelector("rect").setAttribute("fill", "#" + tier[2]);
-    });
-    host.onclick = (e) => {
-      const g = e.target.closest("[data-zone]");
-      if (g)
-        highlight(
-          tiers.findIndex((t) => "zone" + t[3] === g.dataset.zone),
-          g.dataset.id,
-        );
-    };
-    highlight(selected);
-    startTierPreview();
-  })
-  .catch(() => {
-    $("#chart").innerHTML = '<a href="assets/map.svg">Mở sơ đồ gốc ↗</a>';
-  });
 const concerts = [
   [
     "Vienna",
