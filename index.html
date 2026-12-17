@@ -19,12 +19,13 @@
     <a class="skip" href="#artist">Đến nội dung chính</a>
     <header>
       <a href="#top" class="brand"
-        ><img src="assets/logo.svg" alt="OrcheStars" width="150" height="20"
+        ><img src="assets/logo.svg" alt="OrcheStars" width="205" height="28"
       /></a>
       <nav id="links">
-        <a href="#artist">Nghệ sĩ</a><a href="#films">Biểu diễn</a>
+        <a href="#films">Nghe</a><a href="#artist">Nghệ sĩ</a>
+        <a href="https://yujawang.com/listen/" target="_blank" rel="noopener">Đĩa nhạc</a>
         <a href="#live">Lịch diễn</a><a href="#tickets">Hạng vé</a>
-        <a href="#archive">Thư viện</a><a href="#info">Địa điểm</a>
+        <a href="#archive">Thư viện</a>
       </nav>
       <a class="btn small" href="#tickets">Đặt vé</a>
       <button id="menu" aria-controls="links" aria-expanded="false" data-open="Đóng" data-closed="Menu">Menu</button>
@@ -48,8 +49,8 @@
             <time datetime="2027-01-19T20:00:00+07:00">19–20.01.2027</time>
           </div>
           <div class="actions">
-            <a class="btn" href="#films">Nghe ngay <i aria-hidden="true">▶</i></a>
-            <a class="btn ghost" href="#tickets">Chọn vé <i aria-hidden="true">→</i></a>
+            <a class="btn" href="#tickets">Chọn vé <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-30)"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v2m0 4v2m0 4v2"/></svg></i></a>
+            <a class="btn ghost" href="#artist">Tìm hiểu thêm <i aria-hidden="true">→</i></a>
           </div>
         </div>
         <h1 translate="no"><span>Yuja</span> <span>Wang</span></h1>
@@ -125,35 +126,23 @@
         </ul>
       </section>
 
-      <section id="tickets" class="tickets">
-        <div class="tickets-head">
-          <h2>Chọn đêm, chọn ghế</h2>
-          <p>
-            Sáu hạng vé trên hai tầng, giá dự kiến từ 3 đến 22 triệu đồng mỗi
-            khách. Chạm vào một hạng để xem khu vực trên sơ đồ.
-          </p>
-        </div>
+      <section id="tickets" class="tickets" aria-label="Hạng vé và sơ đồ ghế">
         <div class="booking">
-          <div class="pick">
-            <div class="dates">
-              <button aria-pressed="true">Thứ Ba<b>19.01</b></button
-              ><button aria-pressed="false">Thứ Tư<b>20.01</b></button>
-            </div>
-            <p id="chosen" aria-live="polite"></p>
-            <div id="prices"></div>
-            <p class="note">
-              Giá dự kiến cho một khách. Sơ đồ không phản ánh số ghế còn trống;
-              chọn ở đây không giữ chỗ hay thanh toán.
-            </p>
-            <a class="link" href="19.ics" id="calendar" download>Lưu lịch ngày 19.01 ↓</a>
-          </div>
           <div class="plan">
-            <div class="toolbar">
-              <button id="all">Tất cả các hạng</button
-              ><button class="map">Phóng to ⤢</button>
-            </div>
             <div id="chart"></div>
+            <div class="toolbar">
+              <button id="all">Tất cả các hạng</button>
+              <button class="map">Phóng to &amp; tìm ghế ↗</button>
+            </div>
             <div class="result" aria-live="polite"></div>
+          </div>
+          <div class="pick">
+            <div id="prices" role="group" aria-label="Hạng vé tham khảo"></div>
+            <div class="ticket-summary">
+              <p id="chosen" aria-live="polite"></p>
+              <a class="btn" href="19.ics" id="calendar" download>Lưu lịch <i aria-hidden="true">↓</i></a>
+            </div>
+            <p class="note">Giá dự kiến. Sơ đồ không hiển thị ghế trống. Lưu lịch không giữ chỗ.</p>
           </div>
         </div>
       </section>

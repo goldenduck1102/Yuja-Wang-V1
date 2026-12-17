@@ -48,12 +48,12 @@ function clock() {
 clock();
 setInterval(clock, 1000);
 const tiers = [
-  ["VVIP", 22, "8F2948", 1],
-  ["Gold", 18, "D3AC56", 2],
-  ["Silver", 14, "9DADD1", 3],
-  ["Upper", 10, "78B7AE", 5],
-  ["Standard", 6, "E4AC97", 6],
-  ["Economy", 3, "CAD5DE", 7],
+  ["VVIP", 22, "FF4054", 1],
+  ["Gold", 18, "FFCA21", 2],
+  ["Silver", 14, "4895FF", 3],
+  ["Upper", 10, "16D4AC", 5],
+  ["Standard", 6, "C974FF", 6],
+  ["Economy", 3, "FF8838", 7],
 ];
 const price = (n) =>
   new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(
@@ -62,7 +62,7 @@ const price = (n) =>
 $("#prices").innerHTML = tiers
   .map(
     ([name, n, color], i) =>
-      `<button aria-pressed="false"><i style="background:#${color}"></i>${name}<small>Tầng ${i < 3 ? 1 : 2}</small><b>${price(n)}</b></button>`,
+      `<button aria-pressed="false" style="--tier:#${color}"><i></i>${name}<small>Tầng ${i < 3 ? 1 : 2}</small><b>${price(n)}</b></button>`,
   )
   .join("");
 let selected = -1,
@@ -72,10 +72,11 @@ function highlight(idx, seat = "") {
   $$("#prices button").forEach((b, i) =>
     b.setAttribute("aria-pressed", idx === i),
   );
-  $$(".plan svg,#scrollPlan svg").forEach((svg) => {
+  $$("#chart svg,#scrollPlan svg").forEach((svg) => {
     svg.querySelectorAll("[data-zone]").forEach((g) => {
       const active = idx < 0 || g.dataset.zone === "zone" + tiers[idx][3];
       g.classList.toggle("muted", !active);
+      g.classList.toggle("lit", active && idx >= 0);
       g.classList.toggle("picked", active && g.dataset.id === seat);
     });
   });
@@ -94,21 +95,17 @@ function highlight(idx, seat = "") {
             price(tiers[idx][1])),
   );
 }
-$$(".dates button").forEach(
-  (b, i) =>
-    (b.onclick = () => {
-      date = 19 + i;
-      $$(".dates button").forEach((d) =>
-        d.setAttribute("aria-pressed", d === b),
-      );
-      $("#chosen").textContent =
-        "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
-      $("#calendar").href = date + ".ics";
-      $("#calendar").textContent = "Lưu lịch ngày " + date + ".01 ↓";
-      highlight(selected);
-    }),
-);
-$(".dates button").click();
+function selectNight(day) {
+  date = day;
+  $("#chosen").textContent = "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
+  $("#calendar").href = date + ".ics";
+  $("#calendar").setAttribute("aria-label", "Lưu lịch ngày " + date + ".01");
+  highlight(selected);
+}
+selectNight(date);
+$$("[data-night]").forEach(link => {
+  link.addEventListener("click", () => selectNight(19 + Number(link.dataset.night)));
+});
 $$("#prices button").forEach(
   (b, i) => (b.onclick = () => highlight(i === selected ? -1 : i)),
 );
@@ -121,6 +118,20 @@ fetch("assets/plan.svg")
   .then((markup) => {
     for (const host of [$("#chart"), $("#scrollPlan")]) {
       host.innerHTML = markup;
+      if (host.id === "chart") {
+        // Only simplify the overview. Keep the numbered original in the zoom dialog.
+        const svg = host.querySelector("svg");
+        svg.querySelectorAll(':scope > rect[y="-85"], :scope > text[y="-18.66"]').forEach(el => el.remove());
+        svg.insertAdjacentHTML("afterbegin", `<defs>
+          <linearGradient id="stageGold"><stop stop-color="#a87938"/><stop offset=".5" stop-color="#f3d691"/><stop offset="1" stop-color="#a87938"/></linearGradient>
+          </defs><path fill="url(#stageGold)" d="M350 -80H942V-14Q646 53 350 -14Z"/>
+          <path fill="none" stroke="#d6af63" stroke-width="2" d="M350 -1Q646 69 942 -1"/>
+          <text x="646" y="-22" text-anchor="middle" font-size="32" font-weight="600" fill="#17130a">SÂN KHẤU</text>`);
+      }
+      host.querySelectorAll("[data-zone]").forEach(g => {
+        const tier = tiers.find(t => "zone" + t[3] === g.dataset.zone);
+        if (tier) g.querySelector("rect").setAttribute("fill", "#" + tier[2]);
+      });
       host.onclick = (e) => {
         const g = e.target.closest("[data-zone]");
         if (g)
@@ -280,6 +291,17 @@ $("#find").onsubmit = (e) => {
   );
   seat.scrollIntoView({ block: "center", inline: "center" });
 };
-$$("[data-night]").forEach(link => link.addEventListener("click", () => {
-  $$(".dates button")[Number(link.dataset.night)].click();
-}));
+
+// One bar of music at 80 bpm. Stagger the peaks along the button edge.
+const wave = document.createElement("span");
+wave.className = "beat";
+wave.setAttribute("aria-hidden", "true");
+[2, 3, 5, 9, 6, 13, 8, 5, 7, 4, 2].forEach((height, index) => {
+  const bar = document.createElement("span");
+  bar.style.height = height + "px";
+  bar.style.setProperty("--delay", -index * 32 + "ms");
+  wave.append(bar);
+});
+for (const link of $$('.btn[href="#tickets"], #sticky, #calendar')) {
+  link.append(wave.cloneNode(true));
+}
