@@ -67,12 +67,14 @@ $("#prices").innerHTML = tiers
   .join("");
 let selected = -1,
   date = 19;
-function highlight(idx, seat = "") {
-  selected = idx;
-  $$("#prices button").forEach((b, i) =>
-    b.setAttribute("aria-pressed", idx === i),
-  );
-  $$("#chart svg,#scrollPlan svg").forEach((svg) => {
+// Preview the seating zones without changing the user's selection or live region.
+const tierButtons = $$("#prices button");
+function paintTier(idx, seat = "", preview = false) {
+  tierButtons.forEach((button, i) => {
+    button.classList.toggle("preview", preview && idx === i);
+    button.setAttribute("aria-pressed", selected === i);
+  });
+  $$("#chart svg").forEach((svg) => {
     svg.querySelectorAll("[data-zone]").forEach((g) => {
       const active = idx < 0 || g.dataset.zone === "zone" + tiers[idx][3];
       g.classList.toggle("muted", !active);
@@ -80,6 +82,11 @@ function highlight(idx, seat = "") {
       g.classList.toggle("picked", active && g.dataset.id === seat);
     });
   });
+}
+
+function highlight(idx, seat = "") {
+  selected = idx;
+  paintTier(idx, seat);
   $$(".result").forEach(
     (el) =>
       (el.textContent =
@@ -111,52 +118,78 @@ $$("[data-night]").forEach(link => {
 $$("#prices button").forEach(
   (b, i) => (b.onclick = () => highlight(i === selected ? -1 : i)),
 );
-$("#all").onclick = () => highlight(-1);
+function startTierPreview() {
+  const tickets = $("#tickets");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches || selected !== -1) return;
+
+  let visible = false;
+  let timer;
+  let index = 0;
+  function update() {
+    clearInterval(timer);
+    if (!visible || document.hidden) {
+      paintTier(selected);
+      return;
+    }
+    paintTier(index, "", true);
+    timer = setInterval(() => {
+      index = (index + 1) % tiers.length;
+      paintTier(index, "", true);
+    }, 3000);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.25;
+    update();
+  }, { threshold: 0.25 });
+  const controller = new AbortController();
+  const options = { signal: controller.signal, capture: true };
+  function stop() {
+    controller.abort();
+    observer.disconnect();
+    clearInterval(timer);
+    paintTier(selected);
+  }
+  tickets.addEventListener("click", stop, options);
+  tickets.addEventListener("focusin", stop, options);
+  motion.addEventListener("change", stop, options);
+  document.addEventListener("visibilitychange", update, options);
+  observer.observe(tickets);
+}
+
 fetch("assets/plan.svg")
   .then((r) => {
     if (!r.ok) throw Error();
     return r.text();
   })
   .then((markup) => {
-    for (const host of [$("#chart"), $("#scrollPlan")]) {
-      host.innerHTML = markup;
-      if (host.id === "chart") {
-        // Only simplify the overview. Keep the numbered original in the zoom dialog.
-        const svg = host.querySelector("svg");
-        svg.querySelectorAll(':scope > rect[y="-85"], :scope > text[y="-18.66"]').forEach(el => el.remove());
-        svg.insertAdjacentHTML("afterbegin", `<defs>
-          <linearGradient id="stageGold"><stop stop-color="#a87938"/><stop offset=".5" stop-color="#f3d691"/><stop offset="1" stop-color="#a87938"/></linearGradient>
-          </defs><path fill="url(#stageGold)" d="M350 -80H942V-14Q646 53 350 -14Z"/>
-          <path fill="none" stroke="#d6af63" stroke-width="2" d="M350 -1Q646 69 942 -1"/>
-          <text x="646" y="-22" text-anchor="middle" font-size="32" font-weight="600" fill="#17130a">SÂN KHẤU</text>`);
-      }
-      host.querySelectorAll("[data-zone]").forEach(g => {
-        const tier = tiers.find(t => "zone" + t[3] === g.dataset.zone);
-        if (tier) g.querySelector("rect").setAttribute("fill", "#" + tier[2]);
-      });
-      host.onclick = (e) => {
-        const g = e.target.closest("[data-zone]");
-        if (g)
-          highlight(
-            tiers.findIndex((t) => "zone" + t[3] === g.dataset.zone),
-            g.dataset.id,
-          );
-      };
-    }
+    const host = $("#chart");
+    host.innerHTML = markup;
+    const svg = host.querySelector("svg");
+    svg.querySelectorAll(':scope > rect[y="-85"], :scope > text[y="-18.66"]').forEach(el => el.remove());
+    svg.insertAdjacentHTML("afterbegin", `<defs>
+      <linearGradient id="stageGold"><stop stop-color="#a87938"/><stop offset=".5" stop-color="#f3d691"/><stop offset="1" stop-color="#a87938"/></linearGradient>
+      </defs><path fill="url(#stageGold)" d="M350 -80H942V-14Q646 53 350 -14Z"/>
+      <path fill="none" stroke="#d6af63" stroke-width="2" d="M350 -1Q646 69 942 -1"/>
+      <text x="646" y="-22" text-anchor="middle" font-size="32" font-weight="600" fill="#17130a">SÂN KHẤU</text>`);
+    host.querySelectorAll("[data-zone]").forEach(g => {
+      const tier = tiers.find(t => "zone" + t[3] === g.dataset.zone);
+      if (tier) g.querySelector("rect").setAttribute("fill", "#" + tier[2]);
+    });
+    host.onclick = (e) => {
+      const g = e.target.closest("[data-zone]");
+      if (g)
+        highlight(
+          tiers.findIndex((t) => "zone" + t[3] === g.dataset.zone),
+          g.dataset.id,
+        );
+    };
     highlight(selected);
+    startTierPreview();
   })
   .catch(() => {
     $("#chart").innerHTML = '<a href="assets/map.svg">Mở sơ đồ gốc ↗</a>';
-    $(".map").hidden = true;
   });
-$(".map").onclick = () => {
-  $("#zoom").showModal();
-  $("#find select").value = selected >= 3 ? "2" : "1";
-  $("#find input").value = "";
-  const scroll = $("#scrollPlan");
-  scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2;
-  scroll.scrollTop = selected >= 3 ? scroll.scrollHeight : 0;
-};
 const concerts = [
   [
     "Vienna",
@@ -273,27 +306,6 @@ $$(".prev,.next").forEach(
 );
 $("#large").onclick = () => $("#gallery").showModal();
 show();
-
-$("#find").onsubmit = (e) => {
-  e.preventDefault();
-  const floor = $("#find select").value;
-  const code = $("#find input").value.trim().toUpperCase();
-  const seat = $$("#scrollPlan [data-zone]").find(
-    (g) =>
-      g.dataset.id === code &&
-      (Number(g.dataset.zone.slice(-1)) < 4 ? "1" : "2") === floor,
-  );
-  if (!seat) {
-    $("#zoom .result").textContent =
-      "Không tìm thấy ghế này. Kiểm tra lại tầng và mã ghế.";
-    return;
-  }
-  highlight(
-    tiers.findIndex((t) => "zone" + t[3] === seat.dataset.zone),
-    code,
-  );
-  seat.scrollIntoView({ block: "center", inline: "center" });
-};
 
 // One octave with a tapered gold trail along each ticket button.
 const rim = document.createElement("span");

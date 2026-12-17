@@ -129,10 +129,6 @@
         <div class="booking">
           <div class="plan">
             <div id="chart"></div>
-            <div class="toolbar">
-              <button id="all">Tất cả các hạng</button>
-              <button class="map">Phóng to &amp; tìm ghế ↗</button>
-            </div>
             <div class="result" aria-live="polite"></div>
           </div>
           <div class="pick">
@@ -166,6 +162,7 @@
               ><span id="index"></span
               ><button aria-label="Ảnh tiếp theo" class="next">→</button>
             </div>
+            <a class="btn" href="#tickets">Chọn vé tại Hà Nội <i aria-hidden="true">→</i></a>
           </div>
         </div>
       </section>
@@ -243,15 +240,6 @@
       <p id="sale-date"></p>
       <p id="sale-info">Thời gian mở bán sẽ được cập nhật tại đây. Chưa có ghế nào được giữ.</p>
       <form method="dialog"><button class="btn">Đóng</button></form>
-    </dialog>
-    <dialog id="zoom" aria-label="Sơ đồ ghế">
-      <form method="dialog"><button>Đóng ×</button></form>
-      <form id="find">
-        <select aria-label="Tầng"><option value="1">Tầng 1</option><option value="2">Tầng 2</option></select
-        ><input aria-label="Mã ghế" placeholder="Ví dụ A1" maxlength="5" required /><button>Tìm ghế</button>
-      </form>
-      <div id="scrollPlan"></div>
-      <div class="result" aria-live="polite"></div>
     </dialog>
     <dialog id="gallery" aria-label="Ảnh tư liệu">
       <form method="dialog"><button>Đóng ×</button></form>
