@@ -310,3 +310,35 @@ for (let i = 0; i < 12; i++) {
 for (const button of $$('.btn[href="#tickets"], #book')) {
   button.append(rim.cloneNode(true));
 }
+
+// Reveal the offer once the artist section reaches the middle of the viewport.
+(() => {
+  const banner = $(".earlybird");
+  const artist = $("#artist");
+  let previous = Math.max(0, scrollY);
+  let idle;
+  function update() {
+    const y = Math.max(0, scrollY);
+    const down = y > previous;
+    previous = y;
+    clearTimeout(idle);
+    const eligible = y > 0 && artist.getBoundingClientRect().top <= innerHeight / 2;
+    banner.inert = !eligible || down;
+    if (eligible && down) {
+      idle = setTimeout(() => { banner.inert = false; }, 500);
+    }
+  }
+  function dismiss() {
+    clearTimeout(idle);
+    removeEventListener("scroll", update);
+    removeEventListener("resize", update);
+    removeEventListener("pageshow", update);
+    banner.inert = true;
+  }
+  banner.querySelector("button").addEventListener("click", dismiss);
+  banner.querySelector("a").addEventListener("click", dismiss);
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  addEventListener("pageshow", update);
+  update();
+})();
