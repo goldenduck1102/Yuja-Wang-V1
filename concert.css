@@ -373,10 +373,6 @@ small {
   margin-top: 1.2em;
   color: var(--muted);
 }
-.bio small {
-  display: block;
-  margin-top: 24px;
-}
 
 /* listen */
 .listen {
@@ -492,8 +488,7 @@ small {
 #prices b {font:700 23px var(--display);letter-spacing:-.02em}
 .ticket-summary {gap:12px;margin:24px 0 12px}
 #chosen {font-weight:600}
-.pick .note {font-size:14px;color:var(--muted)}
-#calendar {flex:none;min-height:48px;padding:7px 7px 7px 22px;gap:14px}
+#book {flex:none;min-height:48px;padding:7px 7px 7px 22px;gap:14px}
 @media(min-width:901px) and (max-width:1150px) {
   .booking {gap:3vw;grid-template-columns:1fr 1fr}
   #chosen {max-width:16ch}
@@ -517,8 +512,7 @@ small {
   #prices i {width:8px;height:8px}
   .ticket-summary {margin:14px 0 8px}
   #chosen {font-size:14px;max-width:16ch}
-  .pick .note {font-size:12px;line-height:1.4}
-  #calendar {font-size:14px;gap:8px;padding-left:14px}
+  #book {font-size:14px;gap:8px;padding-left:14px}
 }
 @media(max-width:359px){
   #prices button {padding-inline:7px;font-size:14px;column-gap:4px}
@@ -665,9 +659,6 @@ small {
 .controls button:hover {
   background: var(--raised);
 }
-.controls .link {
-  margin-left: auto;
-}
 
 /* faq */
 .faq {
@@ -759,27 +750,6 @@ footer {
 .versions [aria-current] {
   background: var(--accent-ink);
   color: var(--accent);
-}
-
-/* sticky */
-#sticky {
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-  z-index: 9;
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  padding: 14px 24px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-radius: 999px;
-  font-weight: 600;
-  transform: translate(-50%, 140%);
-  transition: transform 0.4s var(--ease);
-}
-#sticky.visible {
-  transform: translate(-50%, 0);
 }
 
 /* dialogs */
@@ -928,14 +898,6 @@ dialog form[method="dialog"] button {
   .qs {
     margin-left: 0;
   }
-  .controls .link {
-    margin-left: 0;
-    width: 100%;
-  }
-  #sticky {
-    width: calc(100% - 32px);
-    justify-content: space-between;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -983,6 +945,28 @@ header .btn.small {min-height:40px; font-size:18px;padding-inline:18.5px}
 .actions .btn,.shows .btn,.venue .btn {min-height:48px;padding:7px 7px 7px 22px;gap:14px}
 .btn i {display:grid;place-items:center;font:600 18px SVN-Gilroy,sans-serif;width:34px;height:34px;border-radius:100%;background:var(--bg);color:var(--accent)}
 .actions a:first-child i {background:#000}
+.base .back-top {
+  min-height:44px;
+  padding:5px 5px 5px 16px;
+  border:1px solid currentColor;
+  font-size:16px;
+}
+.back-top i {transition:transform .2s}
+.back-top:hover i {transform:translateY(-2px)}
+#sale {
+  width:min(420px,92vw);
+  border-radius:20px;
+  background:var(--surface);
+  color:var(--ink);
+}
+#sale h3 {font:700 30px var(--display);margin:0}
+#sale-date {color:var(--accent);margin:10px 0}
+#sale-info {color:var(--muted);margin-bottom:20px}
+#sale .btn {min-height:44px;padding:0 24px}
+@media (max-width:480px) {
+  .base .back-top {font-size:14px;gap:6px;padding-left:12px}
+  .back-top i {width:28px;height:28px}
+}
 
 .ghost {background:#ffffff1a;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff30}
 .ghost:hover {background:var(--raised)}
@@ -1046,11 +1030,9 @@ details p {max-width:90ch}
 #where {font-size:clamp(1.8rem,calc(3.05 * var(--page-unit)),2.75rem)}
 @media(max-width:600px){
  .hero .bg {object-position:22% center}
- #sticky {padding:14px 16px;gap:6px;font-size:clamp(13px,3.8vw,16px)}
 }
 @media(min-width:901px){
  .bio p {font-size:clamp(21px,calc(2 * var(--page-unit)),29px)}
- .bio small {display:block;margin-top:24px}
  .actions a:first-child {width:147px}
  .actions a:last-child {width:195px}
  .actions i {flex:none;margin-left:auto}
@@ -1061,56 +1043,53 @@ details p {max-width:90ch}
 
 @media(min-width:901px) and (max-width:1050px){header{gap:20px}nav{gap:16px}.brand img{width:155px}}
 
-/* A moving equalizer follows the actual pill, including its rounded ends. */
-.btn[href="#tickets"], #calendar {position:relative}
-.beat {display:none}
+/* Gold piano accent on primary ticket buttons */
+.btn[href="#tickets"], #book {position:relative}
+.keys {display:none}
 @supports (offset-path:inset(0 round 999px)) {
   @media (prefers-reduced-motion:no-preference) {
-    .beat {
-      --phase:0s;
-      display:block;
+    .keys {
       position:absolute;
       inset:0;
+      display:block;
       pointer-events:none;
-      color:#fffbe6;
-      animation:phrase 6s linear infinite var(--phase);
+      border-radius:inherit;
+      box-shadow:inset 0 0 0 1px #fff1c255;
+      --phase:0s;
     }
-    .shows li:nth-child(2) .beat, header .beat {--phase:-3s}
-    .beat > span {
+    header .keys, .shows li:nth-child(2) .keys {--phase:-2s}
+    .keys > span {
       position:absolute;
       top:0;
       left:0;
-      width:2px;
-      border-radius:2px;
-      background:currentColor;
-      box-shadow:0 0 4px #ffca71;
       offset-path:inset(0 round 999px);
       offset-anchor:center;
-      animation:orbit 3s linear infinite, pulse 750ms ease-out infinite;
-      animation-delay:calc(var(--phase) + var(--delay));
+      border-radius:1px;
+      width:3px;
+      height:8px;
+      background:#fff8dc;
+      box-shadow:0 0 6px #ffca62;
+      opacity:var(--strength);
+      animation:key-run 4s linear var(--phase) infinite,
+                strike 1.4s ease-in-out var(--delay) infinite;
     }
-    .btn:hover .beat {color:#ca8732}
-    .btn.dark:hover .beat {color:var(--accent)}
-    #sticky:not(.visible) .beat {display:none}
+    .keys > .sharp {height:5px;background:#925315;box-shadow:none}
   }
 }
-@keyframes orbit {to {offset-distance:100%}}
-@keyframes pulse {
-  0%,100% {transform:scaleY(.34)}
-  12% {transform:scaleY(1)}
-  40% {transform:scaleY(.48)}
-  55% {transform:scaleY(.74)}
+@keyframes key-run {
+  from {offset-distance:var(--start)}
+  to {offset-distance:calc(100% + var(--start))}
 }
-@keyframes phrase {
-  0%,50%,100% {opacity:0}
-  4%,44% {opacity:1}
+@keyframes strike {
+  0%,40%,100% {transform:scaleY(.55)}
+  15% {transform:scaleY(1.25) translateY(-1px)}
 }
 
 /* Phone layout */
 #bio-toggle, .phone-break {display:none}
 @media (max-width:600px) {
   .phone-break {display:block}
-  #menu, header nav.open, #save, .pick .note {display:none}
+  #menu, header nav.open {display:none}
   .actions {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .actions .btn {justify-content:space-between;white-space:nowrap}
   .actions i {flex:none}
@@ -1134,7 +1113,6 @@ details p {max-width:90ch}
   #bio-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
   #bio-toggle:not([hidden])[aria-expanded=false] + #bio-more {display:none}
   .bio .soft {margin-top:4px}
-  .bio small {margin-top:12px}
   .live-head, .archive-head {align-items:center;text-align:center}
   .count {width:100%;min-width:0}
   #clock {margin:12px auto 0;max-width:350px;gap:6px}

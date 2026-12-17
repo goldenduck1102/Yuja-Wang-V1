@@ -23,13 +23,6 @@ document.addEventListener("keydown", (e) => {
   if ($("#gallery").open && ["ArrowRight", "ArrowLeft"].includes(e.key))
     slide(e.key === "ArrowRight" ? 1 : -1);
 });
-const watching = new Set();
-const watch = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries)
-    isIntersecting ? watching.add(target) : watching.delete(target);
-  $("#sticky").classList.toggle("visible", !watching.size);
-});
-$$(".hero,#tickets,footer").forEach((el) => watch.observe(el));
 function clock() {
   const day = [19, 20].find(
     (d) => Date.now() < Date.parse("2027-01-" + d + "T20:00:00+07:00"),
@@ -39,7 +32,6 @@ function clock() {
     return;
   }
   $("#until").textContent = "Đến 20:00 ngày " + day + ".01.2027";
-  $("#save").href = day + ".ics";
   const left = Math.max(
     0,
     Math.ceil(
@@ -106,11 +98,13 @@ function highlight(idx, seat = "") {
 function selectNight(day) {
   date = day;
   $("#chosen").textContent = "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
-  $("#calendar").href = date + ".ics";
-  $("#calendar").setAttribute("aria-label", "Lưu lịch ngày " + date + ".01");
   highlight(selected);
 }
 selectNight(date);
+$("#book").onclick = () => {
+  $("#sale-date").textContent = $("#chosen").textContent;
+  $("#sale").showModal();
+};
 $$("[data-night]").forEach(link => {
   link.addEventListener("click", () => selectNight(19 + Number(link.dataset.night)));
 });
@@ -223,7 +217,7 @@ $("#cities").innerHTML = concerts
   .map((c) => "<button>" + c[0] + "</button>")
   .join("");
 function show() {
-  const [name, when, where, story, credit, source, pictures] = concerts[city];
+  const [name, when, where, story, , , pictures] = concerts[city];
   $$("#cities button").forEach((el, i) =>
     el.setAttribute("aria-pressed", i === city),
   );
@@ -250,9 +244,7 @@ function show() {
   $$("#thumbs button").forEach((b, i) =>
     b.setAttribute("aria-pressed", i === pic),
   );
-  $("#credit").textContent = "© " + credit;
   $("#index").textContent = pic + 1 + " / " + pictures.length;
-  $("#source").href = source;
   for (const img of [$("#memory"), $("#light")]) {
     img.src = "assets/" + pictures[pic] + ".jpg";
     img.alt = "Yuja Wang · " + where + " · " + when + " · " + (pic + 1);
@@ -303,16 +295,18 @@ $("#find").onsubmit = (e) => {
   seat.scrollIntoView({ block: "center", inline: "center" });
 };
 
-// One bar of music at 80 bpm. Stagger the peaks along the button edge.
-const wave = document.createElement("span");
-wave.className = "beat";
-wave.setAttribute("aria-hidden", "true");
-[2, 3, 5, 9, 6, 13, 8, 5, 7, 4, 2].forEach((height, index) => {
-  const bar = document.createElement("span");
-  bar.style.height = height + "px";
-  bar.style.setProperty("--delay", -index * 32 + "ms");
-  wave.append(bar);
-});
-for (const link of $$('.btn[href="#tickets"], #sticky, #calendar')) {
-  link.append(wave.cloneNode(true));
+// One octave with a tapered gold trail along each ticket button.
+const rim = document.createElement("span");
+rim.className = "keys";
+rim.setAttribute("aria-hidden", "true");
+for (let i = 0; i < 12; i++) {
+  const key = document.createElement("span");
+  if ([1, 3, 6, 8, 10].includes(i)) key.className = "sharp";
+  key.style.setProperty("--start", i * 4 + "px");
+  key.style.setProperty("--delay", i * -0.12 + "s");
+  key.style.setProperty("--strength", (i + 1) / 12);
+  rim.append(key);
+}
+for (const button of $$('.btn[href="#tickets"], #book')) {
+  button.append(rim.cloneNode(true));
 }
