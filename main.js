@@ -69,7 +69,7 @@ let selected = -1,
   date = 19;
 // Preview the seating zones without changing the user's selection or live region.
 const tierButtons = $$("#prices button");
-function paintTier(idx, seat = "", preview = false) {
+function paintTier(idx, preview = false) {
   tierButtons.forEach((button, i) => {
     button.classList.toggle("preview", preview && idx === i);
     button.setAttribute("aria-pressed", selected === i);
@@ -79,24 +79,22 @@ function paintTier(idx, seat = "", preview = false) {
       const active = idx < 0 || g.dataset.zone === "zone" + tiers[idx][3];
       g.classList.toggle("muted", !active);
       g.classList.toggle("lit", active && idx >= 0);
-      g.classList.toggle("picked", active && g.dataset.id === seat);
     });
   });
 }
 
-function highlight(idx, seat = "") {
+function highlight(idx) {
   clearInterval(previewTimer);
   selected = idx;
-  paintTier(idx, seat);
+  paintTier(idx);
   $$(".result").forEach(
     (el) =>
       (el.textContent =
         idx < 0
-          ? "Chọn một vị trí để tra hạng vé"
+          ? "Chọn hạng vé trong bảng giá để xem khu vực ghế."
           : date +
             ".01 · Tầng " +
             (idx < 3 ? 1 : 2) +
-            (seat ? " · " + seat : "") +
             " · " +
             tiers[idx][0] +
             " · " +
@@ -123,14 +121,6 @@ $$("#prices button").forEach(
     if (selected === -1) updateTierPreview();
   }),
 );
-const chart = $("#chart");
-chart.addEventListener("click", (event) => {
-  const seat = event.target.closest("[data-zone]");
-  if (!seat) return;
-  const index = tiers.findIndex(t => "zone" + t[3] === seat.dataset.zone);
-  if (index >= 0) highlight(index, seat.dataset.id);
-});
-
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let previewTimer;
 let previewIndex = 0;
@@ -142,10 +132,10 @@ function updateTierPreview() {
     paintTier(-1);
     return;
   }
-  paintTier(previewIndex, "", true);
+  paintTier(previewIndex, true);
   previewTimer = setInterval(() => {
     previewIndex = (previewIndex + 1) % tiers.length;
-    paintTier(previewIndex, "", true);
+    paintTier(previewIndex, true);
   }, 3000);
 }
 const ticketObserver = new IntersectionObserver(([entry]) => {
