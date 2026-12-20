@@ -20,8 +20,6 @@ $("header").addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") menu(false);
-  if ($("#gallery").open && ["ArrowRight", "ArrowLeft"].includes(e.key))
-    slide(e.key === "ArrowRight" ? 1 : -1);
 });
 function clock() {
   const day = [19, 20].find(
@@ -148,123 +146,6 @@ motion.addEventListener?.("change", updateTierPreview);
 document.addEventListener("visibilitychange", updateTierPreview);
 $("#sale").addEventListener("close", updateTierPreview);
 
-const concerts = [
-  [
-    "Vienna",
-    "26.04.2022",
-    "Wiener Konzerthaus",
-    "Từ Málaga của Albéniz, Yuja Wang chuyển thẳng sang Sonata số 3 của Scriabin. Những khúc dạo đầu mang âm hưởng jazz của Kapustin lại dẫn người nghe trở về Tây Ban Nha. Deutsche Grammophon phát hành bản thu đêm này vào năm 2024.",
-    "BFMI · Deutsche Grammophon",
-    "https://www.deutschegrammophon.com/en/artists/yujawang/news/yuja-wang-veroeffentlicht-the-vienna-recital-272516",
-    ["05", "03", "07"],
-  ],
-  [
-    "Salzburg",
-    "05.08.2022",
-    "Salzburger Festspiele",
-    "Chỉ hai ngày trước buổi diễn, liên hoan thông báo Yuja Wang sẽ thay Evgeny Kissin. Lời mời bất ngờ ấy đã mang đến đêm độc tấu đầu tiên của cô tại Liên hoan Salzburg.",
-    "Marco Borrelli",
-    "https://www.salzburgerfestspiele.at/en/p/recital-wang-2022",
-    ["13", "09", "18", "20"],
-  ],
-  [
-    "Lucerne",
-    "11.09.2021",
-    "Lucerne Festival",
-    "Trong vai trò Artiste Étoile của liên hoan, Yuja Wang khép lại chuỗi biểu diễn của mình bằng Concerto cho piano số 1 của Liszt, cùng Dàn nhạc Lễ hội Budapest dưới sự chỉ huy của Iván Fischer.",
-    "Manuela Jans · Lucerne Festival",
-    "https://yujawang.com/2021-lucerne-festival-performances/",
-    ["27", "26", "29"],
-  ],
-  [
-    "New York",
-    "28.02.2020",
-    "Carnegie Hall",
-    "Trong tờ chương trình, Yuja Wang nhắn với khán giả rằng cô có thể đổi thứ tự tác phẩm theo cảm xúc trên sân khấu. Kho lưu trữ của Carnegie Hall còn ghi lại cả bản Intermezzo của Brahms được in trong chương trình nhưng cô đã không chơi tối ấy.",
-    "Chris Lee",
-    "https://data.carnegiehall.org/events/62211/about",
-    ["59", "61", "65"],
-  ],
-  [
-    "Dubrovnik",
-    "06.08.2019",
-    "Dubrovnik Summer Festival",
-    "Giữa những vòm đá ở Dubrovnik, Yuja Wang ngồi bên đàn cùng nghệ sĩ clarinet Andreas Ottensamer. Mở đầu là Grand Duo concertant, Op. 48 của Weber. Sau đó là những trang nhạc của Brahms, Schubert và Mendelssohn.",
-    "Dubrovnik Summer Festival",
-    "https://www.dubrovnik-festival.hr/en/event/yuja-wang-piano-andreas-ottensamer-clarinet/290",
-    ["71", "68", "73"],
-  ],
-];
-concerts.sort((a, b) =>
-  b[1]
-    .split(".")
-    .reverse()
-    .join("")
-    .localeCompare(a[1].split(".").reverse().join("")),
-);
-let city = 0,
-  pic = 0;
-$("#cities").innerHTML = concerts
-  .map((c) => "<button>" + c[0] + "</button>")
-  .join("");
-function show() {
-  const [name, when, where, story, , , pictures] = concerts[city];
-  $$("#cities button").forEach((el, i) =>
-    el.setAttribute("aria-pressed", i === city),
-  );
-  $("#when").textContent = when + " · " + name;
-  $("#where").textContent = where;
-  $("#story").textContent = story;
-  const strip = $("#thumbs");
-  if (strip.dataset.city !== name) {
-    strip.dataset.city = name;
-    strip.innerHTML = pictures
-      .map(
-        (id, i) =>
-          `<button aria-label="Ảnh ${i + 1} tại ${name}"><img width="130" height="82" src="assets/${id}.jpg" alt=""></button>`,
-      )
-      .join("");
-    $$("#thumbs button").forEach(
-      (b, i) =>
-        (b.onclick = () => {
-          pic = i;
-          show();
-        }),
-    );
-  }
-  $$("#thumbs button").forEach((b, i) =>
-    b.setAttribute("aria-pressed", i === pic),
-  );
-  $("#index").textContent = pic + 1 + " / " + pictures.length;
-  for (const img of [$("#memory"), $("#light")]) {
-    img.src = "assets/" + pictures[pic] + ".jpg";
-    img.alt = "Yuja Wang · " + where + " · " + when + " · " + (pic + 1);
-  }
-  $("#photoTitle").textContent =
-    name + " · " + (pic + 1) + " / " + pictures.length;
-}
-function slide(step) {
-  const total = concerts[city][6].length;
-  pic = (pic + step + total) % total;
-  show();
-}
-$$("#cities button").forEach(
-  (el, i) =>
-    (el.onclick = () => {
-      if (el.parentElement.scrollWidth > el.parentElement.clientWidth) {
-        el.scrollIntoView({ block: "nearest", inline: "center" });
-      }
-      city = i;
-      pic = 0;
-      show();
-    }),
-);
-$$(".prev,.next").forEach(
-  (b) => (b.onclick = () => slide(b.matches(".prev") ? -1 : 1)),
-);
-$("#large").onclick = () => $("#gallery").showModal();
-show();
-
 // One octave with a tapered gold trail along each ticket button.
 const rim = document.createElement("span");
 rim.className = "keys";
@@ -280,35 +161,3 @@ for (let i = 0; i < 12; i++) {
 for (const button of $$('.btn[href="#tickets"], #book')) {
   button.append(rim.cloneNode(true));
 }
-
-// Reveal the offer once the artist section reaches the middle of the viewport.
-(() => {
-  const banner = $(".earlybird");
-  const artist = $("#artist");
-  let previous = Math.max(0, scrollY);
-  let idle;
-  function update() {
-    const y = Math.max(0, scrollY);
-    const down = y > previous;
-    previous = y;
-    clearTimeout(idle);
-    const eligible = y > 0 && artist.getBoundingClientRect().top <= innerHeight / 2;
-    banner.inert = !eligible || down;
-    if (eligible && down) {
-      idle = setTimeout(() => { banner.inert = false; }, 500);
-    }
-  }
-  function dismiss() {
-    clearTimeout(idle);
-    removeEventListener("scroll", update);
-    removeEventListener("resize", update);
-    removeEventListener("pageshow", update);
-    banner.inert = true;
-  }
-  banner.querySelector("button").addEventListener("click", dismiss);
-  banner.querySelector("a").addEventListener("click", dismiss);
-  addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
-  addEventListener("pageshow", update);
-  update();
-})();

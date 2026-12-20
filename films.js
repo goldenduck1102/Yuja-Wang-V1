@@ -1,14 +1,13 @@
-// Video carousel shared by v3 and v4. Official uploads only (medici.tv, Deutsche Grammophon).
 (() => {
   const root = document.querySelector("#films");
   if (!root) return;
   const films = [
-    ["FqIx-7v7F1A", "Adams: Hallelujah Junction", "Song tấu cùng Víkingur Ólafsson", "Deutsche Grammophon"],
-    ["RJySjTmw9PI", "Rachmaninov: Trio élégiaque", "Cùng Klaus Mäkelä và Daniel Lozakovich, Verbier Festival 2023", "medici.tv"],
-    ["B-Sxh-ezFDk", "Prokofiev: Concerto cho piano", "Gianandrea Noseda chỉ huy, Verbier Festival", "medici.tv"],
-    ["m7vinjMRIr8", "Schubert: Fantasy D. 940", "Bốn tay cùng Víkingur Ólafsson", "Deutsche Grammophon"],
-    ["bDdDrTJJFhs", "Chopin: Valse, Op. 64 số 2", "Verbier Festival 2010", "medici.tv"],
-    ["F_jJ5dsjoEU", "Rachmaninov", "Đoạn giới thiệu album cùng Los Angeles Philharmonic", "Deutsche Grammophon"],
+    ["-14asxhTjWo", "Tchaikovsky · Piano Concerto No. 1", "Op. 23 · III. Allegro con fuoco", "Deutsche Grammophon - DG"],
+    ["GhBXx-2PadM", "Rachmaninov · Prelude in G Minor", "Op. 23, No. 5 · Berlin, 2018", "Deutsche Grammophon - DG"],
+    ["F3mVb6P8SGw", "Kapustin · Toccatina", "Eight Concert Études, Op. 40 · Verbier Festival 2022", "medici.tv"],
+    ["tMxmNm2xnTk", "Schumann · The Smuggler", "Steinway Spirio", "Steinway & Sons"],
+    ["Z7izUG6QStA", "Mozart–Volodos · Alla Turca", "Yuja Wang", "musiklog"],
+    ["32OHSsk-BfE", "Beethoven · Piano Sonata No. 18", "The Hunt · IV. Presto con fuoco", "Deutsche Grammophon - DG"],
   ];
   const track = root.querySelector(".reel");
   const title = root.querySelector(".film-title");
@@ -22,6 +21,11 @@
         `<span class="play" aria-hidden="true"></span></a></li>`,
     )
     .join("");
+  track.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => {
+      img.src = img.src.replace("maxresdefault", "hqdefault");
+    }, { once: true });
+  });
   const items = [...track.children];
   let current = 0;
   function mark(i) {

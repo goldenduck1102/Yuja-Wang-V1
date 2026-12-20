@@ -12,7 +12,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,700&display=swap"
     />
-    <link rel="stylesheet" href="concert.css?v=358083133f" />
+    <link rel="stylesheet" href="concert.css?v=137dd3034c" />
     <link rel="stylesheet" href="films.css?v=a0d39919dc" />
   </head>
   <body class="concert">
@@ -25,42 +25,30 @@
         <a href="#films">Nghe</a><a href="#artist">Nghệ sĩ</a>
         <a href="https://yujawang.com/listen/" target="_blank" rel="noopener">Đĩa nhạc</a>
         <a href="#live">Lịch diễn</a><a href="#tickets">Hạng vé</a>
-        <a href="#archive">Thư viện</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn small" href="#tickets">Đặt vé</a>
+      <a class="btn small" href="#live">Đặt vé</a>
       <button id="menu" aria-controls="links" aria-expanded="false" data-open="Đóng" data-closed="Menu">Menu</button>
     </header>
 
     <main>
       <section class="hero" id="top">
-        <img
-          class="bg"
-          src="assets/gold.jpg"
-          alt="Yuja Wang một mình bên cây đàn trên sân khấu"
-          width="1600"
-          height="1068"
-          fetchpriority="high"
-        />
-        <div class="hero-copy">
-          <div class="recital">
-            <p>Yuja Wang <strong>Piano Recital</strong> <span>Hà Nội 2027</span></p>
-            <small>Đêm diễn mới</small>
-            <p class="city">“Hà Nội”</p>
-            <time datetime="2027-01-19T20:00:00+07:00">19–20.01.2027</time>
-          </div>
+        <h1 class="sr">Yuja Wang in Hanoi · Piano Recital</h1>
+        <picture class="poster">
+          <source media="(max-width: 680px)" srcset="assets/portrait.webp" width="1215" height="2160" />
+          <img src="assets/hero.webp" width="2400" height="1350" fetchpriority="high" alt="Yuja Wang in Hanoi · 20:00 ngày 19 và 20.01.2027 tại Nhà hát Hồ Gươm, Hà Nội. Tài trợ bởi KN Holdings." />
+        </picture>
           <div class="actions">
-            <a class="btn" href="#tickets">Chọn vé <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-30)"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v2m0 4v2m0 4v2"/></svg></i></a>
+            <a class="btn" href="#live">Chọn vé ngay <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-30)"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v2m0 4v2m0 4v2"/></svg></i></a>
             <a class="btn ghost" href="#artist">Tìm hiểu thêm <i aria-hidden="true">→</i></a>
           </div>
-        </div>
-        <h1 translate="no"><span>Yuja</span> <span>Wang</span></h1>
       </section>
 
       <section id="artist" class="artist">
         <h2 class="sr">Nghệ sĩ Yuja Wang</h2>
         <div class="facts">
-          <p><b>Bắc Kinh</b>Sinh ra và học piano từ năm sáu tuổi</p>
-          <p><b>2007</b>Thay Martha Argerich cùng Boston Symphony</p>
+          <p><b>6 tuổi</b>Bắt đầu học piano</p>
+          <p><b>2007</b>Thay Martha Argerich độc tấu cùng Dàn nhạc Giao hưởng Boston</p>
           <p><b>2009</b>Ký độc quyền với Deutsche Grammophon</p>
         </div>
         <div class="bio">
@@ -71,17 +59,11 @@
               width="1600"
               height="1067"
               loading="lazy"
-            /><strong>Yuja Wang</strong> rời Bắc Kinh sang Canada, rồi vào lớp
-            của Gary Graffman tại Học viện Âm nhạc Curtis. Năm 2007, cô nhận lời
-            thay Martha Argerich biểu diễn cùng Dàn nhạc Giao hưởng Boston, và
-            từ đó trở thành một trong những nghệ sĩ piano được chờ đợi nhất thế
-            giới.
-          </p>
+            /><strong>Yuja Wang</strong> bắt đầu học piano từ năm sáu tuổi trong một gia đình có truyền thống âm nhạc. Sau thời gian học tại Canada, cô theo học nghệ sĩ Gary Graffman tại Học viện Âm nhạc Curtis.
+                    </p>
           <button type="button" id="bio-toggle" aria-expanded="false" aria-controls="bio-more" hidden>Xem thêm</button>
           <p class="soft" id="bio-more">
-            Tháng 1 năm 2023, tại Carnegie Hall, cô chơi cả bốn concerto của
-            Rachmaninoff cùng bản Rhapsody trên chủ đề Paganini trong một buổi
-            hòa nhạc.
+            Năm 2007, cô thay Martha Argerich độc tấu cùng Dàn nhạc Giao hưởng Boston. Hai năm sau, cô ký hợp đồng thu âm độc quyền với Deutsche Grammophon. Album <em>The American Project</em>, phát hành năm 2023, mang về cho cô giải Grammy đầu tiên ở hạng mục Trình diễn độc tấu nhạc cụ cổ điển xuất sắc nhất.
           </p>
         </div>
       </section>
@@ -90,7 +72,7 @@
         <div class="films-head">
           <h2>Xem Yuja biểu diễn</h2>
           <p>
-            Sáu đoạn phim từ Verbier Festival và Deutsche Grammophon. Vuốt hoặc
+            Vuốt hoặc
             bấm mũi tên để chuyển, chạm vào khung giữa để phát.
           </p>
         </div>
@@ -112,7 +94,7 @@
         <div class="live-head">
           <div>
             <p class="label">[ Lịch diễn ]</p>
-            <h2>Gặp Yuja tại Hà Nội.</h2>
+            <h2>Concert của nghệ sĩ Yuja&nbsp;Wang tại Việt Nam 2027</h2>
           </div>
                   <div class="count">
           <p id="until">Đếm ngược đến đêm mở màn</p>
@@ -982,32 +964,6 @@
         </div>
       </section>
 
-      <section id="archive" class="archive">
-        <div class="archive-head">
-          <h2>Qua những sân khấu</h2>
-          <div id="cities"></div>
-        </div>
-        <div class="story">
-          <figure>
-            <button id="large" aria-label="Xem ảnh lớn">
-              <img src="assets/13.jpg" id="memory" width="1024" height="683" alt="" />
-            </button>
-          </figure>
-          <div class="caption" aria-live="polite">
-            <p id="when"></p>
-            <h3 id="where"></h3>
-            <p id="story"></p>
-            <div id="thumbs"></div>
-            <div class="controls">
-              <button aria-label="Ảnh trước" class="prev">←</button
-              ><span id="index"></span
-              ><button aria-label="Ảnh tiếp theo" class="next">→</button>
-            </div>
-            <a class="btn" href="#tickets">Chọn vé tại Hà Nội <i aria-hidden="true">→</i></a>
-          </div>
-        </div>
-      </section>
-
       <section id="info" class="venue">
         <img src="assets/hall.webp" width="1400" height="934" loading="lazy" alt="Mặt tiền Nhà hát Hồ Gươm về đêm" />
         <div>
@@ -1018,63 +974,98 @@
         </div>
       </section>
 
-      <section class="faq">
-        <h2>Trước khi đến</h2>
+      <section class="faq" id="faq">
+        <h2>Câu hỏi thường gặp</h2>
         <div class="qs">
           <details open>
-            <summary>Hai đêm có cùng chương trình không?</summary>
-            <p>
-              Hiện chưa có danh mục tác phẩm cho từng đêm. Các bản thu và hình
-              ảnh trên trang giới thiệu những chương trình Yuja Wang từng biểu
-              diễn.
-            </p>
+            <summary>Hai đêm diễn có cùng chương trình không?</summary>
+            <p>Nghệ sĩ Yuja Wang không công bố trước danh mục tác phẩm biểu diễn. Đây là một nét đặc trưng trong các chương trình độc tấu của cô, mang đến sự bất ngờ và những trải nghiệm âm nhạc thú vị cho khán giả. Danh mục tác phẩm của hai đêm diễn có thể không hoàn toàn giống nhau.</p>
           </details>
           <details>
-            <summary>Vé tầng một và tầng hai khác nhau thế nào?</summary>
-            <p>
-              Tầng một gồm VVIP, Gold và Silver. Tầng hai gồm Upper, Standard và
-              Economy. Cả hai đêm có cùng mức giá dự kiến từ 3 đến 22 triệu đồng
-              mỗi vé.
-            </p>
+            <summary>Vé tầng một và tầng hai khác nhau như thế nào?</summary>
+            <p>• Tầng một: VVIP, Gold và Silver.</p>
+            <p>• Tầng hai: Upper, Standard và Economy.</p>
+            <p>Cả hai đêm diễn có cùng khung giá vé dự kiến, từ 3.000.000 đến 22.000.000 đồng/vé.</p>
           </details>
           <details>
-            <summary>Khi nào có thể đặt vé?</summary>
-            <p>
-              Đây là bản xem trước. Thời điểm mở bán và cách nhận vé sẽ được cập
-              nhật sau. Chọn hạng vé tại đây không giữ chỗ và
-              không phát sinh thanh toán.
-            </p>
+            <summary>Tôi có thể đặt vé ở đâu?</summary>
+            <p>OrcheStars là đơn vị phân phối vé độc quyền của hai đêm hòa nhạc độc tấu Yuja Wang in Hanoi.</p>
+            <p>Việc lựa chọn hạng vé trên trang giới thiệu chương trình không đồng nghĩa với việc giữ chỗ và không phát sinh thanh toán.</p>
           </details>
           <details>
-            <summary>Nhà hát mở cửa lúc mấy giờ?</summary>
-            <p>
-              Cả hai đêm dự kiến bắt đầu lúc 20:00. Giờ mở cửa và hướng dẫn vào
-              khán phòng sẽ được công bố riêng.
-            </p>
+            <summary>Tôi mua vé và lựa chọn ghế ngồi như thế nào?</summary>
+            <p>Quý khách chọn nút “Chọn vé ngay” và đêm diễn mong muốn để chuyển đến hệ thống đặt vé chính thức. Việc lựa chọn ghế, giữ chỗ và thanh toán được thực hiện trực tiếp trên hệ thống này.</p>
           </details>
           <details>
-            <summary>Có quy định về độ tuổi và đổi trả vé không?</summary>
-            <p>
-              Ban tổ chức chưa công bố độ tuổi tham dự hoặc điều kiện đổi, hoàn
-              vé cho hai đêm diễn này.
-            </p>
+            <summary>Chương trình có giới hạn độ tuổi không?</summary>
+            <p>Chương trình dành cho khán giả từ đủ 6 tuổi trở lên. Trẻ em dưới 6 tuổi không được phép tham dự. Mỗi khán giả, kể cả trẻ em, đều phải có vé hợp lệ.</p>
+          </details>
+          <details>
+            <summary>Nhà hát mở cửa đón khách lúc mấy giờ?</summary>
+            <p>Cả hai đêm diễn dự kiến bắt đầu lúc 20:00. Thủ tục check-in bắt đầu từ 19:15. Quý khách vui lòng có mặt chậm nhất lúc 19:30 để hoàn tất thủ tục và ổn định chỗ ngồi.</p>
+          </details>
+          <details>
+            <summary>Nếu đến muộn, tôi có được vào khán phòng không?</summary>
+            <p>Khán giả đến muộn chỉ được vào khán phòng tại thời điểm phù hợp theo hướng dẫn của Ban tổ chức.</p>
+            <p>Ban tổ chức có quyền từ chối cho khán giả vào khán phòng khi nghệ sĩ đang biểu diễn hoặc khi chương trình đã bắt đầu quá 15 phút.</p>
+          </details>
+          <details>
+            <summary>Tôi cần chuẩn bị những gì để check-in?</summary>
+            <p>Quý khách vui lòng xuất trình email chứa vé điện tử chính thức do OrcheStars phát hành để đổi vé cứng tại quầy vé.</p>
+            <p>Ảnh chụp màn hình hoặc ảnh chụp vé không được chấp nhận.</p>
+          </details>
+          <details>
+            <summary>Tôi có thể đổi, trả, chuyển nhượng hoặc hoàn tiền vé không?</summary>
+            <p>Không. Vé đã mua không được đổi, trả, chuyển nhượng hoặc hoàn tiền.</p>
+            <p>Trong trường hợp phát sinh tranh chấp, Ban tổ chức có quyền từ chối các vé được chuyển nhượng trái quy định hoặc mua qua các kênh phân phối không chính thức.</p>
+          </details>
+          <details>
+            <summary>Tôi có được chụp ảnh, ghi âm hoặc ghi hình trong buổi biểu diễn không?</summary>
+            <p>Không được phép ghi âm, ghi hình hoặc phát trực tiếp dưới bất kỳ hình thức nào trong thời gian biểu diễn.</p>
+            <p>Không sử dụng máy quay chuyên dụng hoặc chụp ảnh có đèn flash. Việc chụp ảnh phải tuân thủ hướng dẫn của Ban tổ chức tại sự kiện.</p>
+          </details>
+          <details>
+            <summary>Tôi có thể gặp gỡ, xin chữ ký hoặc chụp ảnh cùng nghệ sĩ không?</summary>
+            <p>Khán giả không được tự ý tiếp cận nghệ sĩ, vào khu vực hậu trường, xin chữ ký hoặc chụp ảnh riêng khi chưa được Ban tổ chức cho phép.</p>
+          </details>
+          <details>
+            <summary>Tôi có thể tặng hoa hoặc quà cho nghệ sĩ không?</summary>
+            <p>Quý khách có thể gửi hoa và quà tặng thông qua Ban tổ chức. Không tự ý lên sân khấu hoặc tiếp cận nghệ sĩ để trao hoa, quà trực tiếp.</p>
+          </details>
+          <details>
+            <summary>Tôi nên mặc trang phục như thế nào khi tham dự chương trình?</summary>
+            <p>Quý khách được khuyến khích lựa chọn trang phục trang trọng, lịch sự, phù hợp với không gian và tính chất của một đêm hòa nhạc cổ điển.</p>
+          </details>
+          <details>
+            <summary>Tôi cần tuân thủ những quy định nào trong khán phòng?</summary>
+            <p>• Tắt điện thoại hoặc chuyển sang chế độ im lặng.</p>
+            <p>• Giữ yên lặng trong suốt thời gian biểu diễn.</p>
+            <p>• Không tự ý di chuyển hoặc rời chỗ khi nghệ sĩ đang biểu diễn.</p>
+            <p>• Không mang đồ ăn, thức uống vào khán phòng.</p>
+            <p>• Tuân thủ hướng dẫn của Ban tổ chức và nhân viên nhà hát.</p>
+            <p>Ban tổ chức có quyền yêu cầu khán giả rời khỏi khán phòng mà không hoàn tiền vé nếu có hành vi gây ảnh hưởng đến nghệ sĩ hoặc trải nghiệm của các khán giả khác.</p>
+            <p>Quyết định của Ban tổ chức là quyết định cuối cùng trong mọi trường hợp, phù hợp với quy định pháp luật hiện hành.</p>
+          </details>
+          <details>
+            <summary>Tôi có thể liên hệ với ai để được hỗ trợ về vé?</summary>
+            <p>Vui lòng liên hệ OrcheStars:</p>
+            <p>• Hotline: <a href="tel:+84906502925">0906 502 925</a></p>
+            <p>• Email: <a href="mailto:info@orchestars.vn">info@orchestars.vn</a></p>
           </details>
         </div>
       </section>
     </main>
 
     <footer>
-      <div class="close">
-        <p>Hẹn gặp bạn tại Nhà hát Hồ Gươm,<br class="phone-break" /> 20:00 ngày 19 và 20 tháng 1.</p>
-        <a class="btn dark" href="#tickets">Chọn đêm diễn ↗</a>
-      </div>
-      <p class="giant" translate="no" aria-hidden="true"><span>Yuja</span> <span>Wang</span></p>
+      <picture class="poster">
+        <source media="(max-width: 680px)" srcset="assets/square.webp" width="2160" height="2160" />
+        <img src="assets/finale.webp" width="2400" height="1350" loading="lazy" alt="Yuja Wang in Hanoi · KN Holdings · Impressivo Production &amp; Enterprise · Hội Nhạc cổ điển Việt Nam (VCMA) và các đối tác · Phân phối vé độc quyền bởi OrcheStars" />
+      </picture>
       <div class="base">
-        <span>IKF × <img src="assets/logo.svg" alt="OrcheStars" width="120" height="16" /></span>
+        <a class="btn" href="#live">Chọn đêm diễn ↗</a>
         <a class="btn back-top" href="#top">Đầu trang <i aria-hidden="true">↑</i></a>
       </div>
     </footer>
-
 
     <dialog id="sale" aria-labelledby="sale-title" aria-describedby="sale-date sale-info">
       <h3 id="sale-title">Vé chưa mở bán</h3>
@@ -1082,20 +1073,8 @@
       <p id="sale-info">Thời gian mở bán sẽ được cập nhật tại đây. Chưa có ghế nào được giữ.</p>
       <form method="dialog"><button class="btn">Đóng</button></form>
     </dialog>
-    <dialog id="gallery" aria-label="Ảnh tư liệu">
-      <form method="dialog"><button>Đóng ×</button></form>
-      <img alt="" src="assets/13.jpg" id="light" />
-      <div class="controls">
-        <button class="prev" aria-label="Ảnh trước">←</button><span id="photoTitle"></span
-        ><button class="next" aria-label="Ảnh tiếp theo">→</button>
-      </div>
-    </dialog>
-    <aside class="earlybird" aria-label="Ưu đãi mở bán" inert>
-      <a href="#tickets"><img src="assets/earlybird.webp" width="576" height="738" alt="Ưu đãi mở bán Earlybird giảm 15% – Nhận ngay" /></a>
-      <button type="button" aria-label="Đóng ưu đãi">×</button>
-    </aside>
-    <script src="main.js?v=16e39e6360"></script>
-    <script src="films.js?v=04d25179d0"></script>
+    <script src="main.js?v=927731a2cc"></script>
+    <script src="films.js?v=4dbdb68188"></script>
     <script src="reveal.js?v=922535466e"></script>
   </body>
 </html>
