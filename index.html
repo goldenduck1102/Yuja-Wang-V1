@@ -12,7 +12,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,700&display=swap"
     />
-    <link rel="stylesheet" href="concert.css?v=137dd3034c" />
+    <link rel="stylesheet" href="concert.css?v=610d12d238" />
     <link rel="stylesheet" href="films.css?v=a0d39919dc" />
   </head>
   <body class="concert">
@@ -27,19 +27,27 @@
         <a href="#live">Lịch diễn</a><a href="#tickets">Hạng vé</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn small" href="#live">Đặt vé</a>
+      <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
       <button id="menu" aria-controls="links" aria-expanded="false" data-open="Đóng" data-closed="Menu">Menu</button>
     </header>
+    <nav class="section-nav" aria-label="Các mục trên trang">
+      <a href="#artist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg>Nghệ sĩ</a>
+      <a href="#films"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z"/></svg>Video</a>
+      <a href="#live"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>Lịch diễn</a>
+      <a href="#tickets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3"/></svg>Hạng vé</a>
+      <a href="#info"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Địa điểm</a>
+      <a href="#faq"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg>FAQ</a>
+    </nav>
 
     <main>
       <section class="hero" id="top">
         <h1 class="sr">Yuja Wang in Hanoi · Piano Recital</h1>
         <picture class="poster">
-          <source media="(max-width: 680px)" srcset="assets/portrait.webp" width="1215" height="2160" />
-          <img src="assets/hero.webp" width="2400" height="1350" fetchpriority="high" alt="Yuja Wang in Hanoi · 20:00 ngày 19 và 20.01.2027 tại Nhà hát Hồ Gươm, Hà Nội. Tài trợ bởi KN Holdings." />
+          <source media="(max-width: 680px)" srcset="assets/hero-hanoi-mobile.webp" width="1200" height="1200" />
+          <img src="assets/hero-hanoi.jpg" width="4000" height="2250" fetchpriority="high" alt="Yuja Wang in Hanoi · 20:00 ngày 19 và 20.01.2027 tại Nhà hát Hồ Gươm, Hà Nội. Tài trợ bởi KN Holdings." />
         </picture>
           <div class="actions">
-            <a class="btn" href="#live">Chọn vé ngay <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-30)"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v2m0 4v2m0 4v2"/></svg></i></a>
+            <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
             <a class="btn ghost" href="#artist">Tìm hiểu thêm <i aria-hidden="true">→</i></a>
           </div>
       </section>
@@ -102,8 +110,8 @@
         </div>
         </div>
         <ul class="shows">
-          <li><p class="d"><b>19 Th1</b>2027 · Thứ Ba</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn" href="#tickets" data-night="0">Chọn vé <i>→</i></a></li>
-          <li><p class="d"><b>20 Th1</b>2027 · Thứ Tư</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn" href="#tickets" data-night="1">Chọn vé <i>→</i></a></li>
+          <li><p class="d"><b>19 Th1</b>2027 · Thứ Ba</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn booking-cta" href="#tickets" data-night="0">Đặt vé <i aria-hidden="true">→</i></a></li>
+          <li><p class="d"><b>20 Th1</b>2027 · Thứ Tư</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn booking-cta" href="#tickets" data-night="1">Đặt vé <i aria-hidden="true">→</i></a></li>
         </ul>
       </section>
 
@@ -958,7 +966,7 @@
             <div id="prices" role="group" aria-label="Hạng vé tham khảo"></div>
             <div class="ticket-summary">
               <p id="chosen" aria-live="polite"></p>
-              <button class="btn" id="book" aria-haspopup="dialog">Đặt vé <i aria-hidden="true">→</i></button>
+              <button class="btn booking-cta" id="book" aria-haspopup="dialog">Đặt vé <i aria-hidden="true">→</i></button>
             </div>
           </div>
         </div>
@@ -994,7 +1002,7 @@
           </details>
           <details>
             <summary>Tôi mua vé và lựa chọn ghế ngồi như thế nào?</summary>
-            <p>Quý khách chọn nút “Chọn vé ngay” và đêm diễn mong muốn để chuyển đến hệ thống đặt vé chính thức. Việc lựa chọn ghế, giữ chỗ và thanh toán được thực hiện trực tiếp trên hệ thống này.</p>
+            <p>Quý khách chọn nút “Đặt vé” và đêm diễn mong muốn để chuyển đến hệ thống đặt vé chính thức. Việc lựa chọn ghế, giữ chỗ và thanh toán được thực hiện trực tiếp trên hệ thống này.</p>
           </details>
           <details>
             <summary>Chương trình có giới hạn độ tuổi không?</summary>
@@ -1062,7 +1070,7 @@
         <img src="assets/finale.webp" width="2400" height="1350" loading="lazy" alt="Yuja Wang in Hanoi · KN Holdings · Impressivo Production &amp; Enterprise · Hội Nhạc cổ điển Việt Nam (VCMA) và các đối tác · Phân phối vé độc quyền bởi OrcheStars" />
       </picture>
       <div class="base">
-        <a class="btn" href="#live">Chọn đêm diễn ↗</a>
+        <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
         <a class="btn back-top" href="#top">Đầu trang <i aria-hidden="true">↑</i></a>
       </div>
     </footer>
@@ -1073,7 +1081,7 @@
       <p id="sale-info">Thời gian mở bán sẽ được cập nhật tại đây. Chưa có ghế nào được giữ.</p>
       <form method="dialog"><button class="btn">Đóng</button></form>
     </dialog>
-    <script src="main.js?v=927731a2cc"></script>
+    <script src="main.js?v=db6ac43236"></script>
     <script src="films.js?v=4dbdb68188"></script>
     <script src="reveal.js?v=922535466e"></script>
   </body>

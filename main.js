@@ -158,6 +158,27 @@ for (let i = 0; i < 12; i++) {
   key.style.setProperty("--strength", (i + 1) / 12);
   rim.append(key);
 }
-for (const button of $$('.btn[href="#tickets"], #book')) {
+for (const button of $$('.booking-cta')) {
   button.append(rim.cloneNode(true));
 }
+
+// Mark the section just below the fixed header while scrolling on phones.
+const phoneNav = matchMedia("(max-width: 600px)");
+const sectionLinks = $$(".section-nav a");
+const sections = sectionLinks.map(link => $(link.hash));
+let activeSection = -1;
+function updateSectionNav() {
+  if (!phoneNav.matches) return;
+  const anchor = 100;
+  const current = sections.findIndex(section => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= anchor && rect.bottom > anchor;
+  });
+  if (current === activeSection) return;
+  sectionLinks[activeSection]?.removeAttribute("aria-current");
+  sectionLinks[current]?.setAttribute("aria-current", "location");
+  activeSection = current;
+}
+window.addEventListener("scroll", updateSectionNav, { passive: true });
+window.addEventListener("resize", updateSectionNav);
+window.addEventListener("pageshow", updateSectionNav);
