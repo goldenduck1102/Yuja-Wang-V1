@@ -18,7 +18,7 @@
   const items = films.map(([id, name, note, by]) => {
     const li = document.createElement("li");
     li.innerHTML = `<a class="frame" href="${playerUrl(id)}" target="_blank" rel="noopener" aria-label="Phát video ${name} (${by})">
-      <img src="assets/films/${id}.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      <img data-src="assets/films/${id}.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
       <span class="play" aria-hidden="true"></span></a>`;
     track.append(li);
     const caption = document.createElement("div");
@@ -27,6 +27,14 @@
     captions.append(caption);
     return li;
   });
+
+  // Native lazy loading can fetch the reel during the initial desktop view.
+  const posters = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    for (const image of track.querySelectorAll("img[data-src]")) image.src = image.dataset.src;
+    posters.disconnect();
+  }, { rootMargin: "650px 0px" });
+  posters.observe(track);
 
   let current = 0;
   let near = false;

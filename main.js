@@ -157,7 +157,12 @@ for (let i = 0; i < 12; i++) {
   key.style.setProperty("--strength", (i + 1) / 12);
   rim.append(key);
 }
+// Only animate the piano keys on visible buttons.
+const buttonObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle("in-view", entry.isIntersecting);
+});
 for (const button of $$('.booking-cta')) {
+  buttonObserver.observe(button);
   button.append(rim.cloneNode(true));
 }
 
