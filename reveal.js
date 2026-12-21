@@ -11,6 +11,12 @@
   onScroll();
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const light = hero?.querySelector(".hero-light");
+  if (light) {
+    new IntersectionObserver(([entry]) => {
+      light.classList.toggle("visible", entry.isIntersecting);
+    }).observe(light.parentElement);
+  }
   const groups = document.querySelectorAll("main > section:not(.hero), main > figure, footer");
   const io = new IntersectionObserver(
     (entries) => {

@@ -43,9 +43,9 @@
   opacity: 0.5;
   filter: grayscale(1);
   transition:
-    transform 0.7s var(--ease),
-    opacity 0.7s var(--ease),
-    filter 0.7s var(--ease);
+    transform 0.32s var(--ease),
+    opacity 0.32s var(--ease),
+    filter 0.32s var(--ease);
 }
 .reel li.on {
   transform: none;
@@ -98,7 +98,7 @@
 .reel li.on .frame:hover .play {
   transform: translate(-50%, -50%) scale(1.08);
 }
-.reel iframe {
+.reel wistia-player, .reel iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -171,3 +171,19 @@
   .film-nav {justify-content:center}
   .film-title,.film-meta {text-wrap:balance}
 }
+.film-captions { display: grid; align-self: start; }
+.film-captions > div { grid-area: 1 / 1; }
+.film-captions [aria-hidden="true"] { visibility: hidden; }
+.film-count { min-width: 4ch; text-align: center; }
+.frame { z-index: 1; }
+.frame[hidden] { display: none; }
+.frame[aria-busy] .play::after {
+  left: 50%;
+  width: 36%;
+  aspect-ratio: 1;
+  border: 2px solid var(--accent-ink);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: film-loading .75s linear infinite;
+}
+@keyframes film-loading { to { transform: translate(-50%, -50%) rotate(360deg); } }

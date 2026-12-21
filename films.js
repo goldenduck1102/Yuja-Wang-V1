@@ -2,86 +2,183 @@
   const root = document.querySelector("#films");
   if (!root) return;
   const films = [
-    ["-14asxhTjWo", "Tchaikovsky · Piano Concerto No. 1", "Op. 23 · III. Allegro con fuoco", "Deutsche Grammophon - DG"],
-    ["GhBXx-2PadM", "Rachmaninov · Prelude in G Minor", "Op. 23, No. 5 · Berlin, 2018", "Deutsche Grammophon - DG"],
-    ["F3mVb6P8SGw", "Kapustin · Toccatina", "Eight Concert Études, Op. 40 · Verbier Festival 2022", "medici.tv"],
-    ["tMxmNm2xnTk", "Schumann · The Smuggler", "Steinway Spirio", "Steinway & Sons"],
-    ["Z7izUG6QStA", "Mozart–Volodos · Alla Turca", "Yuja Wang", "musiklog"],
-    ["32OHSsk-BfE", "Beethoven · Piano Sonata No. 18", "The Hunt · IV. Presto con fuoco", "Deutsche Grammophon - DG"],
+    ["y5dathdnem", "Tchaikovsky · Piano Concerto No. 1", "Op. 23 · III. Allegro con fuoco", "Deutsche Grammophon - DG"],
+    ["evz9gd7f8j", "Rachmaninov · Prelude in G Minor", "Op. 23, No. 5 · Berlin, 2018", "Deutsche Grammophon - DG"],
+    ["wgb8icone3", "Kapustin · Toccatina", "Eight Concert Études, Op. 40 · Verbier Festival 2022", "medici.tv"],
+    ["bc8n4vzena", "Schumann · The Smuggler", "Steinway Spirio", "Steinway & Sons"],
+    ["g29b1f0dog", "Mozart–Volodos · Alla Turca", "Yuja Wang", "musiklog"],
+    ["82t01mchff", "Beethoven · Piano Sonata No. 18", "The Hunt · IV. Presto con fuoco", "Deutsche Grammophon - DG"],
   ];
+  function playerUrl(id) {
+    return `https://fast.wistia.net/embed/iframe/${id}?autoPlay=true&playsinline=true`;
+  }
   const track = root.querySelector(".reel");
-  const title = root.querySelector(".film-title");
-  const meta = root.querySelector(".film-meta");
   const count = root.querySelector(".film-count");
-  track.innerHTML = films
-    .map(
-      ([id, name, , by], i) =>
-        `<li><a class="frame" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" data-id="${id}" aria-label="Phát video ${name} (${by})">` +
-        `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" width="1280" height="720" alt="" loading="${i < 2 ? "eager" : "lazy"}">` +
-        `<span class="play" aria-hidden="true"></span></a></li>`,
-    )
-    .join("");
-  track.querySelectorAll("img").forEach((img) => {
-    img.addEventListener("error", () => {
-      img.src = img.src.replace("maxresdefault", "hqdefault");
-    }, { once: true });
+  const captions = root.querySelector(".film-captions");
+  const items = films.map(([id, name, note, by]) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<a class="frame" href="${playerUrl(id)}" target="_blank" rel="noopener" aria-label="Phát video ${name} (${by})">
+      <img src="assets/films/${id}.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      <span class="play" aria-hidden="true"></span></a>`;
+    track.append(li);
+    const caption = document.createElement("div");
+    caption.innerHTML = `<h3 class="film-title">${name}</h3><p class="film-meta">${note} · ${by}</p>`;
+    caption.setAttribute("aria-hidden", "true");
+    captions.append(caption);
+    return li;
   });
-  const items = [...track.children];
+
   let current = 0;
+  let near = false;
+  let warmTimer, loadTimer, player, script, startPlayback;
+  const connection = navigator.connection;
+  const conserve = connection?.saveData || /2g/.test(connection?.effectiveType);
+
+  function resetPlayer() {
+    clearTimeout(warmTimer);
+    clearTimeout(loadTimer);
+    player?.remove();
+    player = null;
+    startPlayback = null;
+    const link = items[current].firstElementChild;
+    link.hidden = false;
+    link.removeAttribute("aria-busy");
+  }
+
+  function prepare() {
+    if (player) return;
+    const li = items[current];
+    const link = li.firstElementChild;
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://fast.wistia.com/player.js";
+      script.onerror = () => {
+        script = null;
+        if (player) fallback();
+      };
+      document.head.append(script);
+    }
+    const video = document.createElement("wistia-player");
+    player = video;
+    video.setAttribute("media-id", films[current][0]);
+    video.setAttribute("preload", "metadata");
+    // Keep tap-to-play/pause while hiding the control strip over the performance.
+    for (const control of [
+      "controls-visible-on-load", "play-bar-control", "play-pause-control",
+      "volume-control", "settings-control", "fullscreen-control", "audio-description-control",
+    ]) video.setAttribute(control, "false");
+    video.inert = true;
+    function reveal() {
+      if (video !== player) return;
+      clearTimeout(loadTimer);
+      video.inert = false;
+      link.removeAttribute("aria-busy");
+      link.hidden = true;
+    }
+    video.addEventListener("play", reveal, { once: true });
+    video.addEventListener("api-ready", () => {
+      if (video !== player) return;
+      // Aurora renders the remaining logo bar inside the player's shadow tree.
+      if (video.shadowRoot) {
+        const style = document.createElement("style");
+        style.textContent = ".w-bottom-bar:has(.w-wistia-logo), .w-wistia-logo { display: none !important; }";
+        video.shadowRoot.append(style);
+      }
+      startPlayback = play;
+      if (link.hasAttribute("aria-busy")) play();
+    }, { once: true });
+    function play() {
+      clearTimeout(loadTimer);
+      loadTimer = setTimeout(reveal, 3500);
+      Promise.resolve(video.play()).catch(reveal);
+    }
+    li.append(video);
+  }
+
+  function fallback() {
+    const li = items[current];
+    const link = li.firstElementChild;
+    const requested = link.hasAttribute("aria-busy");
+    resetPlayer();
+    if (!requested) return;
+    player = document.createElement("iframe");
+    player.src = link.href;
+    player.title = films[current][1];
+    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    link.hidden = true;
+    li.append(player);
+  }
+
+  function warm() {
+    clearTimeout(warmTimer);
+    if (near && !conserve && !player) warmTimer = setTimeout(prepare, 300);
+  }
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    warm();
+  }, { rootMargin: "350px 0px" }).observe(track);
+
   function mark(i) {
+    if (current !== i) resetPlayer();
+    items[current].classList.remove("on");
+    captions.children[current].setAttribute("aria-hidden", "true");
     current = i;
-    items.forEach((li, j) => li.classList.toggle("on", j === i));
-    const [, name, note, by] = films[i];
-    title.textContent = name;
-    meta.textContent = note + " · " + by;
+    items[i].classList.add("on");
+    captions.children[i].setAttribute("aria-hidden", "false");
     count.textContent = i + 1 + " / " + films.length;
+    warm();
   }
-  function go(i) {
-    i = (i + films.length) % films.length;
-    const li = items[i];
-    track.scrollTo({
-      left: li.offsetLeft - (track.clientWidth - li.offsetWidth) / 2,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+
+  // Ignore intermediate snap points on button navigation. A swipe takes over immediately.
+  let navigating = false, settleTimer;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function sync() {
+    const step = items[1].offsetLeft - items[0].offsetLeft;
+    if (!step) return;
+    const i = Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / step)));
+    if (i !== current) mark(i);
+  }
+  function settle() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      navigating = false;
+      sync();
+    }, 140);
+  }
+  function go(index) {
+    const i = (index + items.length) % items.length;
+    const left = items[i].offsetLeft - items[0].offsetLeft;
+    navigating = true;
     mark(i);
+    track.scrollTo({ left, behavior: reduced.matches || index !== i ? "instant" : "smooth" });
+    settle();
   }
-  // Which frame sits in the middle of the reel.
-  let tick;
-  track.addEventListener(
-    "scroll",
-    () => {
-      cancelAnimationFrame(tick);
-      tick = requestAnimationFrame(() => {
-        const mid = track.scrollLeft + track.clientWidth / 2;
-        let best = 0;
-        items.forEach((li, j) => {
-          if (Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid) < Math.abs(items[best].offsetLeft + items[best].offsetWidth / 2 - mid)) best = j;
-        });
-        if (best !== current) mark(best);
-      });
-    },
-    { passive: true },
-  );
+  track.addEventListener("scroll", () => {
+    if (navigating) settle();
+    else sync();
+  }, { passive: true });
+  for (const event of ["pointerdown", "wheel"]) {
+    track.addEventListener(event, () => { navigating = false; }, { passive: true });
+  }
   root.querySelector(".film-prev").onclick = () => go(current - 1);
   root.querySelector(".film-next").onclick = () => go(current + 1);
   track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") go(current + 1);
-    if (e.key === "ArrowLeft") go(current - 1);
+    if (!e.target.closest(".frame") && e.target !== track) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    go(current + (e.key === "ArrowRight" ? 1 : -1));
   });
   track.addEventListener("click", (e) => {
     const a = e.target.closest(".frame");
     if (!a) return;
-    const i = items.indexOf(a.parentElement);
     e.preventDefault();
+    const i = items.indexOf(a.parentElement);
     if (i !== current) return go(i);
-    // Stop any other playing film, then play this one in place.
-    track.querySelectorAll("iframe").forEach((f) => f.remove());
-    const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0&playsinline=1`;
-    f.title = films[i][1];
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    a.parentElement.append(f);
+    if (a.hasAttribute("aria-busy")) return;
+    a.setAttribute("aria-busy", "true");
+    prepare();
+    if (startPlayback) startPlayback();
+    else loadTimer = setTimeout(fallback, 8000);
   });
   mark(0);
 })();

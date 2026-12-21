@@ -12,8 +12,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,700&display=swap"
     />
-    <link rel="stylesheet" href="concert.css?v=610d12d238" />
-    <link rel="stylesheet" href="films.css?v=a0d39919dc" />
+    <link rel="stylesheet" href="concert.css?v=4eca8e4e83" />
+    <link rel="stylesheet" href="films.css?v=d8006dca9b" />
   </head>
   <body class="concert">
     <a class="skip" href="#artist">Đến nội dung chính</a>
@@ -22,10 +22,9 @@
         ><img src="assets/logo.svg" alt="OrcheStars" width="205" height="28"
       /></a>
       <nav id="links">
-        <a href="#films">Nghe</a><a href="#artist">Nghệ sĩ</a>
-        <a href="https://yujawang.com/listen/" target="_blank" rel="noopener">Đĩa nhạc</a>
+        <a href="#artist">Nghệ sĩ</a><a href="#films">Video</a>
         <a href="#live">Lịch diễn</a><a href="#tickets">Hạng vé</a>
-        <a href="#faq">FAQ</a>
+        <a href="#info">Địa điểm</a><a href="#faq">FAQ</a>
       </nav>
       <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
       <button id="menu" aria-controls="links" aria-expanded="false" data-open="Đóng" data-closed="Menu">Menu</button>
@@ -42,22 +41,23 @@
     <main>
       <section class="hero" id="top">
         <h1 class="sr">Yuja Wang in Hanoi · Piano Recital</h1>
-        <picture class="poster">
-          <source media="(max-width: 680px)" srcset="assets/hero-hanoi-mobile.webp" width="1200" height="1200" />
-          <img src="assets/hero-hanoi.jpg" width="4000" height="2250" fetchpriority="high" alt="Yuja Wang in Hanoi · 20:00 ngày 19 và 20.01.2027 tại Nhà hát Hồ Gươm, Hà Nội. Tài trợ bởi KN Holdings." />
-        </picture>
-          <div class="actions">
-            <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
-            <a class="btn ghost" href="#artist">Tìm hiểu thêm <i aria-hidden="true">→</i></a>
+        <div class="hero-art">
+          <picture class="poster">
+            <source media="(max-width: 680px)" srcset="assets/hero-hanoi-mobile.webp" width="1200" height="1200" />
+            <img src="assets/hero-hanoi.jpg" width="4000" height="2250" fetchpriority="high" alt="Yuja Wang in Hanoi · 20:00 ngày 19 và 20.01.2027 tại Nhà hát Hồ Gươm, Hà Nội. Tài trợ bởi KN Holdings." />
+          </picture>
+          <div class="hero-light" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
+        </div>
       </section>
 
       <section id="artist" class="artist">
         <h2 class="sr">Nghệ sĩ Yuja Wang</h2>
         <div class="facts">
-          <p><b>6 tuổi</b>Bắt đầu học piano</p>
-          <p><b>2007</b>Thay Martha Argerich độc tấu cùng Dàn nhạc Giao hưởng Boston</p>
-          <p><b>2009</b>Ký độc quyền với Deutsche Grammophon</p>
+          <p><b>Grammy</b>Đoạt giải &amp; nhận 5 đề cử</p>
+          <p><b>Opus Klassik</b>Giải Concerto</p>
+          <p><b>Musikverein</b>Nghệ sĩ lưu trú tại Vienna</p>
         </div>
         <div class="bio">
           <p>
@@ -67,14 +67,19 @@
               width="1600"
               height="1067"
               loading="lazy"
-            /><strong>Yuja Wang</strong> bắt đầu học piano từ năm sáu tuổi trong một gia đình có truyền thống âm nhạc. Sau thời gian học tại Canada, cô theo học nghệ sĩ Gary Graffman tại Học viện Âm nhạc Curtis.
-                    </p>
+            /><strong>Yuja&nbsp;Wang</strong> cuốn hút khán giả bằng kỹ thuật piano điêu luyện. Cô giành giải Grammy đầu tiên ở hạng mục Trình diễn độc tấu nhạc cụ cổ điển xuất sắc nhất với album <em>The American Project</em>. Album này cũng mang về cho cô giải Opus Klassik ở hạng mục Concerto.
+          </p>
           <button type="button" id="bio-toggle" aria-expanded="false" aria-controls="bio-more" hidden>Xem thêm</button>
           <p class="soft" id="bio-more">
-            Năm 2007, cô thay Martha Argerich độc tấu cùng Dàn nhạc Giao hưởng Boston. Hai năm sau, cô ký hợp đồng thu âm độc quyền với Deutsche Grammophon. Album <em>The American Project</em>, phát hành năm 2023, mang về cho cô giải Grammy đầu tiên ở hạng mục Trình diễn độc tấu nhạc cụ cổ điển xuất sắc nhất.
+            Mùa diễn này, Yuja&nbsp;Wang đảm nhiệm vai trò nghệ sĩ lưu trú tại Musikverein ở Vienna và tiếp tục lưu diễn khắp châu Á và châu Âu cùng Dàn nhạc Thính phòng Mahler.
+            Yuja&nbsp;Wang sẽ lần đầu tiên biểu diễn tại Việt Nam vào hai đêm 19 và 20 tháng 01/2027 tại Nhà hát Hồ Gươm, Hà Nội.
           </p>
         </div>
       </section>
+
+      <div class="actions">
+        <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
+      </div>
 
       <section id="films" class="films">
         <div class="films-head">
@@ -86,10 +91,7 @@
         </div>
         <ul class="reel" tabindex="0" aria-label="Video biểu diễn"></ul>
         <div class="films-foot">
-          <div aria-live="polite">
-            <h3 class="film-title"></h3>
-            <p class="film-meta"></p>
-          </div>
+          <div class="film-captions" aria-live="polite"></div>
           <div class="film-nav">
             <button class="film-prev" aria-label="Video trước">←</button>
             <span class="film-count"></span>
@@ -1082,7 +1084,7 @@
       <form method="dialog"><button class="btn">Đóng</button></form>
     </dialog>
     <script src="main.js?v=db6ac43236"></script>
-    <script src="films.js?v=4dbdb68188"></script>
-    <script src="reveal.js?v=922535466e"></script>
+    <script src="films.js?v=176276d741"></script>
+    <script src="reveal.js?v=bb0b07a5b8"></script>
   </body>
 </html>
