@@ -468,12 +468,10 @@ small {
 #prices i {width:15px;height:15px;border-radius:50%;background:var(--tier);box-shadow:0 0 0 4px color-mix(in srgb,var(--tier) 15%,transparent)}
 #prices small {font:400 15px SVN-Gilroy,sans-serif;color:var(--muted)}
 #prices b {font:700 23px var(--display);letter-spacing:-.02em}
-.ticket-summary {gap:12px;margin:24px 0 12px}
-#chosen {font-weight:600}
+.ticket-summary {justify-content:flex-end;margin:24px 0 12px}
 .btn.booking-cta {position:relative;white-space:nowrap;font-size:var(--s-body);line-height:1.55;flex:none;min-height:48px;padding:7px 7px 7px 22px;gap:14px}
 @media(min-width:901px) and (max-width:1150px) {
   .booking {gap:3vw;grid-template-columns:1fr 1fr}
-  #chosen {max-width:16ch}
   #prices button {gap:10px;padding-inline:16px;font-size:18px}
   #prices b {font-size:20px}
 }
@@ -488,7 +486,6 @@ small {
   #prices small {font-size:11px}
   #prices i {width:8px;height:8px}
   .ticket-summary {margin:14px 0 8px}
-  #chosen {font-size:14px;max-width:16ch}
   .btn.booking-cta {font-size:14px;gap:8px;padding-left:14px}
 }
 @media(max-width:600px){

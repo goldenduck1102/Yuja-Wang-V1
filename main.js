@@ -101,13 +101,12 @@ function highlight(idx) {
 }
 function selectNight(day) {
   date = day;
-  $("#chosen").textContent = "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
   highlight(selected);
   updateTierPreview();
 }
 $("#book").onclick = () => {
   clearInterval(previewTimer);
-  $("#sale-date").textContent = $("#chosen").textContent;
+  $("#sale-date").textContent = "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
   $("#sale").showModal();
 };
 $$("[data-night]").forEach(link => {
