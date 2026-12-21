@@ -63,8 +63,7 @@ $("#prices").innerHTML = tiers
       `<button aria-pressed="false" style="--tier:#${color}"><i></i>${name}<small>Tầng ${i < 3 ? 1 : 2}</small><b>${price(n)}</b></button>`,
   )
   .join("");
-let selected = -1,
-  date = 19;
+let selected = -1;
 // Preview the seating zones without changing the user's selection or live region.
 const tierButtons = $$("#prices button");
 function paintTier(idx, preview = false) {
@@ -90,8 +89,7 @@ function highlight(idx) {
       (el.textContent =
         idx < 0
           ? "Chọn hạng vé trong bảng giá để xem khu vực ghế."
-          : date +
-            ".01 · Tầng " +
+          : "Tầng " +
             (idx < 3 ? 1 : 2) +
             " · " +
             tiers[idx][0] +
@@ -99,19 +97,6 @@ function highlight(idx) {
             price(tiers[idx][1])),
   );
 }
-function selectNight(day) {
-  date = day;
-  highlight(selected);
-  updateTierPreview();
-}
-$("#book").onclick = () => {
-  clearInterval(previewTimer);
-  $("#sale-date").textContent = "20:00 · " + date + ".01.2027 · Nhà hát Hồ Gươm";
-  $("#sale").showModal();
-};
-$$("[data-night]").forEach(link => {
-  link.addEventListener("click", () => selectNight(19 + Number(link.dataset.night)));
-});
 $$("#prices button").forEach(
   (b, i) => (b.onclick = () => {
     highlight(i === selected ? -1 : i);
@@ -124,7 +109,7 @@ let previewIndex = 0;
 let ticketsVisible = false;
 function updateTierPreview() {
   clearInterval(previewTimer);
-  if (selected !== -1 || $("#sale").open) return;
+  if (selected !== -1) return;
   if (!ticketsVisible || document.hidden || motion.matches) {
     paintTier(-1);
     return;
@@ -139,11 +124,10 @@ const ticketObserver = new IntersectionObserver(([entry]) => {
   ticketsVisible = entry.isIntersecting;
   updateTierPreview();
 });
-selectNight(date);
+highlight(selected);
 ticketObserver.observe($("#tickets"));
 motion.addEventListener?.("change", updateTierPreview);
 document.addEventListener("visibilitychange", updateTierPreview);
-$("#sale").addEventListener("close", updateTierPreview);
 
 // One octave with a tapered gold trail along each ticket button.
 const rim = document.createElement("span");

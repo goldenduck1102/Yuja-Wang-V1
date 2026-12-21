@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#100e0c" />
     <title>Yuja Wang in Hanoi · Piano Recital · OrcheStars</title>
     <link rel="preload" as="font" type="font/woff2" href="assets/SVN-Gilroy-semibold.woff2" crossorigin />
-    <link rel="stylesheet" href="concert.css?v=86958691d3" />
+    <link rel="stylesheet" href="concert.css?v=8082f7e548" />
     <link rel="stylesheet" href="films.css?v=d8006dca9b" />
-    <script defer src="main.js?v=931924aee5"></script>
+    <script defer src="main.js?v=3691f369cc"></script>
     <script defer src="films.js?v=cc79673acd"></script>
     <script defer src="reveal.js?v=bb0b07a5b8"></script>
   </head>
@@ -24,7 +24,7 @@
         <a href="#live">Lịch diễn</a><a href="#tickets">Hạng vé</a>
         <a href="#info">Địa điểm</a><a href="#faq">FAQ</a>
       </nav>
-      <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
+      <a class="btn booking-cta" href="https://www.orchestars.vn/events/YujaWang27/6b28f37b5c74c8d29ad34e38/select-ticket">Đặt vé <i aria-hidden="true">→</i></a>
       <button id="menu" aria-controls="links" aria-expanded="false" data-open="Đóng" data-closed="Menu">Menu</button>
     </header>
     <nav class="section-nav" aria-label="Các mục trên trang">
@@ -41,9 +41,9 @@
         <h1 class="sr">Yuja Wang in Hanoi · Piano Recital</h1>
         <div class="hero-art">
           <picture class="poster">
-            <source media="(max-width: 680px)" srcset="assets/hero-hanoi-mobile.webp" width="1200" height="1200" />
-            <img src="assets/hero-hanoi.jpg"
-              srcset="assets/hero-hanoi-1600.webp 1600w, assets/hero-hanoi-2560.webp 2560w, assets/hero-hanoi.jpg 4000w"
+            <source media="(max-width: 680px)" srcset="assets/hero-final-mobile.webp" width="1200" height="1200" />
+            <img src="assets/hero-final-4000.webp"
+              srcset="assets/hero-final-1600.webp 1600w, assets/hero-final-2560.webp 2560w, assets/hero-final-4000.webp 4000w"
               sizes="100vw" width="4000" height="2250" fetchpriority="high" alt="Yuja Wang in Hanoi · 20:00 ngày 19 và 20.01.2027 tại Nhà hát Hồ Gươm, Hà Nội. Tài trợ bởi KN Holdings." />
           </picture>
           <div class="hero-light" aria-hidden="true">
@@ -78,7 +78,7 @@
       </section>
 
       <div class="actions">
-        <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
+        <a class="btn booking-cta" href="https://www.orchestars.vn/events/YujaWang27/6b28f37b5c74c8d29ad34e38/select-ticket">Đặt vé <i aria-hidden="true">→</i></a>
       </div>
 
       <section id="films" class="films">
@@ -112,9 +112,10 @@
         </div>
         </div>
         <ul class="shows">
-          <li><p class="d"><b>19 Th1</b>2027 · Thứ Ba</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn booking-cta" href="#tickets" data-night="0">Đặt vé <i aria-hidden="true">→</i></a></li>
-          <li><p class="d"><b>20 Th1</b>2027 · Thứ Tư</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p><a class="btn booking-cta" href="#tickets" data-night="1">Đặt vé <i aria-hidden="true">→</i></a></li>
+          <li><p class="d"><b>19 Th1</b>2027 · Thứ Ba</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p></li>
+          <li><p class="d"><b>20 Th1</b>2027 · Thứ Tư</p><p class="c">Hà Nội, Việt Nam</p><p class="v"><small>Địa điểm</small>Nhà hát Hồ Gươm · 20:00</p></li>
         </ul>
+        <div class="shows-booking"><a class="btn booking-cta" href="https://www.orchestars.vn/events/YujaWang27/6b28f37b5c74c8d29ad34e38/select-ticket">Đặt vé <i aria-hidden="true">→</i></a></div>
       </section>
 
       <section id="tickets" class="tickets" aria-label="Hạng vé và sơ đồ ghế">
@@ -979,7 +980,7 @@
           <div class="pick">
             <div id="prices" role="group" aria-label="Hạng vé tham khảo"></div>
             <div class="ticket-summary">
-              <button class="btn booking-cta" id="book" aria-haspopup="dialog">Đặt vé <i aria-hidden="true">→</i></button>
+              <a class="btn booking-cta" id="book" href="https://www.orchestars.vn/events/YujaWang27/6b28f37b5c74c8d29ad34e38/select-ticket">Đặt vé <i aria-hidden="true">→</i></a>
             </div>
           </div>
         </div>
@@ -1079,20 +1080,14 @@
 
     <footer>
       <picture class="poster">
-        <source media="(max-width: 680px)" srcset="assets/footer-red-mobile.webp" width="1200" height="1200" />
-        <img src="assets/footer-red.webp" width="2400" height="1350" loading="lazy" alt="Yuja Wang in Hanoi · KN Holdings · Impressivo Production &amp; Enterprise · Hội Nhạc cổ điển Việt Nam (VCMA) và các đối tác · Phân phối vé độc quyền bởi OrcheStars" />
+        <source media="(max-width: 680px)" srcset="assets/footer-final-mobile.webp" width="1200" height="1200" />
+        <img src="assets/footer-final.webp" width="2400" height="1350" loading="lazy" alt="Yuja Wang in Hanoi · KN Holdings · Impressivo Production &amp; Enterprise · Hội Nhạc cổ điển Việt Nam (VCMA) và các đối tác · Phân phối vé độc quyền bởi OrcheStars" />
       </picture>
       <div class="base">
-        <a class="btn booking-cta" href="#live">Đặt vé <i aria-hidden="true">→</i></a>
+        <a class="btn booking-cta" href="https://www.orchestars.vn/events/YujaWang27/6b28f37b5c74c8d29ad34e38/select-ticket">Đặt vé <i aria-hidden="true">→</i></a>
         <a class="btn back-top" href="#top">Đầu trang <i aria-hidden="true">↑</i></a>
       </div>
     </footer>
 
-    <dialog id="sale" aria-labelledby="sale-title" aria-describedby="sale-date sale-info">
-      <h3 id="sale-title">Vé chưa mở bán</h3>
-      <p id="sale-date"></p>
-      <p id="sale-info">Thời gian mở bán sẽ được cập nhật tại đây. Chưa có ghế nào được giữ.</p>
-      <form method="dialog"><button class="btn">Đóng</button></form>
-    </dialog>
   </body>
 </html>

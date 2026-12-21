@@ -937,16 +937,6 @@ header {
 }
 .back-top i {transition:transform .2s}
 .back-top:hover i {transform:translateY(-2px)}
-#sale {
-  width:min(420px,92vw);
-  border-radius:20px;
-  background:var(--surface);
-  color:var(--ink);
-}
-#sale h3 {font:700 30px var(--display);margin:0}
-#sale-date {color:var(--accent);margin:10px 0}
-#sale-info {color:var(--muted);margin-bottom:20px}
-#sale .btn {min-height:44px;padding:0 24px}
 @media (max-width:480px) {
   .base .back-top {font-size:14px;gap:6px;padding-left:12px}
   .back-top i {width:28px;height:28px}
@@ -966,7 +956,8 @@ h2 {line-height:1.08;letter-spacing:-.037em}
 #clock {margin:6px 0 12px;font-size:40px;color:var(--accent);gap:12px}
 #clock small {font-size:12px;margin-top:4px}
 .shows {list-style:none;padding:0;margin:40px 0 0;display:grid;gap:10px}
-.shows li {display:grid;grid-template-columns:2fr 3fr 3fr auto;align-items:center;gap:24px;background:var(--surface);border-radius:16px;padding:20px 28px}
+.shows li {display:grid;grid-template-columns:2fr 3fr 3fr;align-items:center;gap:24px;background:var(--surface);border-radius:16px;padding:20px 28px}
+.shows-booking {display:flex;justify-content:center;margin-top:24px}
 .shows .d {font-size:13px;color:var(--muted)}
 .shows b {font:700 28px/1.1 var(--display);display:block;color:var(--ink)}
 .shows .c {font-size:22px;font-weight:600}
@@ -986,7 +977,7 @@ details p {max-width:90ch}
  .hero h1,.giant {font-size:18vw}
  .hero::after {inset:30% 0 0;background:linear-gradient(transparent,#100e0ce6 85%)}
  .live-head {align-items:start;flex-direction:column}
- .shows li {grid-template-columns:1fr auto;gap:10px;padding:20px}
+ .shows li {grid-template-columns:1fr;gap:10px;padding:20px}
  .shows .c {display:none}
  .shows .v {grid-row:2;grid-column:1/-1;color:var(--muted)}
  .shows small {display:none}
@@ -1039,7 +1030,7 @@ header .booking-cta {margin-left:auto}
       box-shadow:inset 0 0 0 1px #fff1c255;
       --phase:0s;
     }
-    header .keys, .shows li:nth-child(2) .keys {--phase:-2s}
+    header .keys {--phase:-2s}
     .keys > span {
       position:absolute;
       top:0;
